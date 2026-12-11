@@ -14,3 +14,8 @@ _unitconvert_update_finish.cmd
 # Optional local secrets
 .env
 .env.*
+
+# Tauri / Node
+node_modules/
+src-tauri/target/
+src-tauri/gen/

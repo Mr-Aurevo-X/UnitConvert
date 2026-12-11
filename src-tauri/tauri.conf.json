@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "UnitConvert",
+  "version": "2.1.0",
+  "identifier": "be.mraurevo.unitconvert",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "UnitConvert — Mr-Aurevo-X",
+        "width": 1120,
+        "height": 780,
+        "minWidth": 960,
+        "minHeight": 640,
+        "decorations": false,
+        "center": true,
+        "backgroundColor": "#030304"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "publisher": "Mr-Aurevo-X",
+    "copyright": "Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.",
+    "shortDescription": "Convertisseur d'unités et de devises",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

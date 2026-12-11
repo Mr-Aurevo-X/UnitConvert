@@ -1,0 +1,20 @@
+{
+  "name": "unitconvert",
+  "version": "2.1.0",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "Mr-Aurevo-X",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mr-Aurevo-X/UnitConvert.git"
+  },
+  "scripts": {
+    "desktop": "tauri dev",
+    "installer": "tauri build --bundles nsis",
+    "tauri": "tauri",
+    "test": "node --test tests/units.test.js"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0"
+  }
+}
