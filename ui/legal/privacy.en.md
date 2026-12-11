@@ -9,15 +9,15 @@ Because the publisher does not gather or transmit personal data to any Mr-Aurevo
 
 2. Local-first architecture
 Unit conversion (local) and currencies (ECB rates via Frankfurter + cache).
-Local execution (Python + WebView2). Shared prefs may live in %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json. Units never use the network. Currency rates are indicative, not financial advice.
+Local execution (Tauri + WebView2). Shared prefs may live in %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json. Units never use the network. Currency rates are indicative, not financial advice.
 
 3. Network exceptions (not publisher telemetry)
 - Optional GitHub Latest check (About toggle) — read-only, no download.
 - Currencies: Frankfurter (ECB) over HTTPS when you refresh rates; local offline cache.
-- Discord / dons crypto buttons: those operators’ sites.
+- Discord / crypto tip buttons: those operators’ sites.
 
 4. Support links
-Opening Discord / dons crypto leaves the app. Those services’ privacy policies apply.
+Opening Discord / crypto tips leaves the app. Those services’ privacy policies apply.
 
 5. Contact
 GitHub: https://github.com/Mr-Aurevo-X/UnitConvert
