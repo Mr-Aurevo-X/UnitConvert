@@ -3,15 +3,14 @@
 :: Author: Mr-Aurevo-X
 
 @echo off
-REM (c) 2026 Mr-Aurevo-X - UnitConvert - 100% local - free - updates not guaranteed
-REM Optional alias - same preference: exe first, then pythonw
+REM (c) 2026 Mr-Aurevo-X - UnitConvert - Tauri v2
+REM Dev launcher: release exe if already built, otherwise `tauri dev` (hot reload of ui\).
 cd /d "%~dp0"
-if exist "%~dp0UnitConvert.exe" (
-  start "" /D "%~dp0" "%~dp0UnitConvert.exe"
+if exist "%~dp0src-tauri\target\release\unitconvert.exe" (
+  start "" /D "%~dp0" "%~dp0src-tauri\target\release\unitconvert.exe"
   exit /b 0
 )
-if exist "%~dp0.venv\Scripts\pythonw.exe" (
-  start "" /D "%~dp0" "%~dp0.venv\Scripts\pythonw.exe" "%~dp0host\host.py"
-) else (
-  start "" /D "%~dp0" pythonw "%~dp0host\host.py"
+if not exist "node_modules\@tauri-apps\cli\" (
+  call npm install || exit /b 1
 )
+call npx tauri dev

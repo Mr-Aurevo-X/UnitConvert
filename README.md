@@ -1,8 +1,8 @@
 # UnitConvert
 
-**[Download UnitConvert.exe](https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest/download/UnitConvert.exe)** · **[All releases](https://github.com/Mr-Aurevo-X/UnitConvert/releases)**
+**[Download the installer (latest release)](https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest)** · **[All releases](https://github.com/Mr-Aurevo-X/UnitConvert/releases)**
 
-> Direct Windows binary (latest). Open [Releases](https://github.com/Mr-Aurevo-X/UnitConvert/releases) if the right-sidebar "Releases" link is scrolled away — downloads are **not** under "Tags".
+> Windows installer `UnitConvert_<version>_x64-setup.exe` (NSIS). Open [Releases](https://github.com/Mr-Aurevo-X/UnitConvert/releases) if the right-sidebar "Releases" link is scrolled away — downloads are **not** under "Tags".
 
 **© 2026 Mr-Aurevo-X — UnitConvert — 100% local — free — updates not guaranteed**
 
@@ -15,11 +15,14 @@ Multi-category unit + currency converter — units 100% local, currencies via Fr
 
 ## Download / Téléchargement
 
-- **One-click:** [UnitConvert.exe](https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest/download/UnitConvert.exe)
+- **Installeur / Installer:** `UnitConvert_<version>_x64-setup.exe` sur la [dernière release](https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest)
 - **Release notes / all versions:** [github.com/Mr-Aurevo-X/UnitConvert/releases](https://github.com/Mr-Aurevo-X/UnitConvert/releases)
 
-Double-cliquer sur `UnitConvert.exe` pour lancer (pas d'installation).  
-Double-click `UnitConvert.exe` to run (no install).
+Lancer le `*-setup.exe` : installation par utilisateur (pas besoin d'admin), raccourci menu Démarrer, désinstallation via Paramètres Windows › Applications.  
+Run the `*-setup.exe`: per-user install (no admin), Start menu shortcut, uninstall from Windows Settings › Apps.
+
+Depuis le passage à Tauri, l'app utilise WebView2, déjà présent sur Windows 10/11 ; l'installeur le télécharge si besoin.  
+Since the move to Tauri the app uses WebView2, already present on Windows 10/11; the installer fetches it if missing.
 
 Windows peut afficher « potentiellement dangereux » : les binaires ne sont pas signés Authenticode (pas de certificat éditeur payant). C’est un avertissement de réputation SmartScreen, pas un verdict antivirus.  
 Windows may flag the app as potentially unsafe: binaries are not Authenticode-signed (no paid publisher certificate). That is a SmartScreen reputation warning, not an antivirus verdict.
@@ -45,40 +48,31 @@ Windows may flag the app as potentially unsafe: binaries are not Authenticode-si
 Licence : **proprietary / all rights reserved** (voir `LICENSE`).  
 Redistribution, reverse engineering ou suppression des mentions de copyright **interdits** sans accord écrit.
 
-## Lancer (exe primary)
+## Lancer / Build (Tauri v2)
 
-**Double-clic `UnitConvert.exe`** — lancement principal, sans flash CMD.
+Prérequis dev : Rust (stable), Node.js, WebView2.
 
 | Fichier | Usage |
 |:--|:--|
-| `UnitConvert.exe` | **Principal** — binaire windowed (après `Build.cmd`) |
-| `Lancer.bat` / `UnitConvert.bat` | Si l'exe est présent → `start` l'exe puis exit ; sinon fallback `pythonw` détaché |
-| `Lancer.cmd` | Même logique (alias optionnel) |
-
-Dev / sans exe :
+| `Build.cmd` | Sync du kit UI, `npm install` si besoin, tests de parité unités, puis `tauri build --bundles nsis` → `src-tauri\target\release\bundle\nsis\UnitConvert_<version>_x64-setup.exe` |
+| `Lancer.cmd` | Lance `src-tauri\target\release\unitconvert.exe` s'il existe, sinon `tauri dev` |
+| `npm test` | Vérifie que `ui/units.js` donne exactement les mêmes résultats que l'ancien host Python (`tests/fixtures/python-units.json`) |
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
-.\Lancer.bat
+npm install
+npm run desktop     # dev (tauri dev)
+.\Build.cmd        # installeur NSIS
 ```
 
-## Build .exe
+Pour publier une màj : bumper `VERSION`, `package.json`, `src-tauri/Cargo.toml` et `src-tauri/tauri.conf.json` (même numéro), `Build.cmd`, puis créer une **GitHub Release** avec l’asset `*-setup.exe`. Le bandeau de mise à jour ouvre la page de release (pas de remplacement in-app).
 
-```powershell
-cd "C:\Users\aurel\Documents\Dev Central Tree\03_Standalones\UnitConvert"
-.\Build.cmd
-```
-
-Produit `dist\UnitConvert.exe` puis copie vers `UnitConvert.exe` à la racine.  
-Le `.exe` peut être gitignoré — rebuild via `Build.cmd`.  
-Pour publier une màj : bumper `VERSION`, build, créer une **GitHub Release** avec l’asset `UnitConvert.exe`.
+Architecture : l'UI (`ui/`) est servie telle quelle par Tauri ; `ui/tauri-bridge.js` recrée l'ancienne API `pywebview.api` au-dessus des commandes Rust (`src-tauri/src`). Détail fonction par fonction : [`docs/MIGRATION-TAURI.md`](docs/MIGRATION-TAURI.md). L'ancien host Python est conservé pour référence dans `_legacy-python/`.
 
 ## Version & mises à jour (optionnel)
 
-- Fichier version : `VERSION` à la racine (ex. `1.2.0`).
+- Fichier version : `VERSION` à la racine (embarqué dans le binaire au build).
 - Au démarrage, vérif. **non bloquante** de `https://api.github.com/repos/Mr-Aurevo-X/UnitConvert/releases/latest`.
-- Appels réseau optionnels : taux devises Frankfurter (BCE) + vérif. GitHub Releases (désactivable dans **À propos**). Unités 100 % locales.
+- Appels réseau optionnels (faits par le binaire, jamais par la page) : taux devises Frankfurter (BCE) + vérif. GitHub Releases (désactivable dans **À propos**). Unités 100 % locales.
 
 ## UI kit
 
@@ -87,7 +81,7 @@ Sync : `.\scripts\Sync-All-UiKit.ps1` depuis la racine Dev Central Tree (**ne pa
 
 ## Stack
 
-Python · pywebview · PyInstaller · PC Command kit
+Tauri v2 (Rust + WebView2) · installeur NSIS · HTML/JS · PC Command kit
 
 ## Soutien / Support
 
