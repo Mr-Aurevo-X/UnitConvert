@@ -1,96 +1,69 @@
 # UnitConvert
 
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
+
 **[Download the installer (latest release)](https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest)** · **[All releases](https://github.com/Mr-Aurevo-X/UnitConvert/releases)**
 
-> Windows installer `UnitConvert_<version>_x64-setup.exe` (NSIS). Open [Releases](https://github.com/Mr-Aurevo-X/UnitConvert/releases) if the right-sidebar "Releases" link is scrolled away — downloads are **not** under "Tags".
-
-**© 2026 Mr-Aurevo-X — UnitConvert — 100% local — free — updates not guaranteed**
-
-Convertisseur d'unités et de devises — unités 100 % locales, devises via Frankfurter (ex-DeviseConvert).  
-Multi-category unit + currency converter — units 100% local, currencies via Frankfurter (ex-DeviseConvert).
-
-## Capture d'écran / Screenshot
+Unit and currency converter for Windows. Unit conversions run 100% locally; currency rates come from the Frankfurter API (ECB reference rates) with an offline cache. UnitConvert replaces the former DeviseConvert app.
 
 ![UnitConvert](docs/screenshots/ui.png)
 
-## Download / Téléchargement
+## Download
 
-- **Installeur / Installer:** `UnitConvert_<version>_x64-setup.exe` sur la [dernière release](https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest)
-- **Release notes / all versions:** [github.com/Mr-Aurevo-X/UnitConvert/releases](https://github.com/Mr-Aurevo-X/UnitConvert/releases)
+- **Installer:** `UnitConvert_<version>_x64-setup.exe` on the [latest release](https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest). Downloads are under **Releases**, not under "Tags".
+- Per-user install (no admin rights), Start menu and desktop shortcuts, uninstall from Windows Settings › Apps.
+- The app uses Microsoft Edge WebView2, already present on Windows 10 and 11. The installer fetches it if it is missing.
 
-Lancer le `*-setup.exe` : installation par utilisateur (pas besoin d'admin), raccourci menu Démarrer, désinstallation via Paramètres Windows › Applications.  
-Run the `*-setup.exe`: per-user install (no admin), Start menu shortcut, uninstall from Windows Settings › Apps.
+Windows may flag the app as potentially unsafe: the binaries are not Authenticode-signed (no paid publisher certificate). That is a SmartScreen reputation warning, not an antivirus verdict.
 
-Depuis le passage à Tauri, l'app utilise WebView2, déjà présent sur Windows 10/11 ; l'installeur le télécharge si besoin.  
-Since the move to Tauri the app uses WebView2, already present on Windows 10/11; the installer fetches it if missing.
+## Features (v2.1)
 
-Windows peut afficher « potentiellement dangereux » : les binaires ne sont pas signés Authenticode (pas de certificat éditeur payant). C’est un avertissement de réputation SmartScreen, pas un verdict antivirus.  
-Windows may flag the app as potentially unsafe: binaries are not Authenticode-signed (no paid publisher certificate). That is a SmartScreen reputation warning, not an antivirus verdict.
+- **Units:** length, mass, temperature, area, volume, data (bit, B, KB, MB, GB, TB, plus KiB, MiB, GiB), speed, time.
+- **Currencies:** EUR, USD, GBP, CHF, JPY, CNY and more, with ECB reference rates from Frankfurter. Rates are cached locally for offline use.
+- **Units** and **Currencies** tabs, live conversion, swap, copy, and a table of common conversions for units.
+- Unit factors are built in: no network is used to convert units.
+- French and English interface, Void Glow theme, frameless window.
 
-## Fonctions / Features (v1.2)
+## Privacy and network
 
-- **Unités** : longueur, masse, température, surface, volume, données (bit/B/KB/MB/GB/TB + KiB/MiB/GiB), vitesse, temps
-- **Devises** (ex-DeviseConvert) : EUR, USD, GBP, CHF, JPY, CNY… — taux BCE via Frankfurter, cache hors ligne (`deviseconvert-rates.json`)
-- Onglets **Unités | Devises** ; conversion live, inversion, copie ; table « conversions courantes » (unités)
-- **Unités 100 % locales** — facteurs embarqués, aucun réseau pour convertir
-- **Devises** — réseau optionnel pour actualiser les taux ; cache local pour usage hors ligne
+- No account, no cloud, no telemetry.
+- Optional network calls, made by the app binary and never by the page: Frankfurter currency rates, and a check of GitHub Releases for a newer version. The update check can be turned off in **About**.
+- Updates are not guaranteed. The update banner only opens the release page; the app never replaces itself.
 
-## Legal / Légal
+## Build from source (Tauri v2)
 
-| FR | EN |
+Requirements: Rust (stable), Node.js, WebView2.
+
+| File | Use |
 |:--|:--|
-| **100 % gratuit** | **100% free** |
-| **Unités 100 % locales** — aucun cloud, aucune télémétrie | **Units 100% local** — no cloud, no telemetry |
-| **Devises** — taux indicatifs BCE via Frankfurter (HTTPS), cache local | **Currencies** — indicative ECB rates via Frankfurter (HTTPS), local cache |
-| **Mise à jour non garantie** — pas d’obligation / pas de SLA ; l’app *peut* vérifier GitHub Releases | **Updates not guaranteed** — no obligation / no SLA; the app *can* check GitHub Releases |
-| **Copyright © 2026 Mr-Aurevo-X** — tous droits réservés | **Copyright © 2026 Mr-Aurevo-X** — all rights reserved |
-
-Licence : **proprietary / all rights reserved** (voir `LICENSE`).  
-Redistribution, reverse engineering ou suppression des mentions de copyright **interdits** sans accord écrit.
-
-## Lancer / Build (Tauri v2)
-
-Prérequis dev : Rust (stable), Node.js, WebView2.
-
-| Fichier | Usage |
-|:--|:--|
-| `Build.cmd` | Sync du kit UI, `npm install` si besoin, tests de parité unités, puis `tauri build --bundles nsis` → `src-tauri\target\release\bundle\nsis\UnitConvert_<version>_x64-setup.exe` |
-| `Lancer.cmd` | Lance `src-tauri\target\release\unitconvert.exe` s'il existe, sinon `tauri dev` |
-| `npm test` | Vérifie que `ui/units.js` donne exactement les mêmes résultats que l'ancien host Python (`tests/fixtures/python-units.json`) |
+| `Build.cmd` | Syncs the UI kit, runs `npm install` if needed and the unit parity tests, then `tauri build --bundles nsis`. The installer lands in `src-tauri\target\release\bundle\nsis\`. |
+| `Lancer.cmd` | Runs `src-tauri\target\release\unitconvert.exe` if it exists, otherwise `tauri dev`. |
+| `npm test` | Checks that `ui/units.js` gives exactly the same results as the former Python host (`tests/fixtures/python-units.json`). |
 
 ```powershell
 npm install
 npm run desktop     # dev (tauri dev)
-.\Build.cmd        # installeur NSIS
+.\Build.cmd         # NSIS installer
 ```
 
-Pour publier une màj : bumper `VERSION`, `package.json`, `src-tauri/Cargo.toml` et `src-tauri/tauri.conf.json` (même numéro), `Build.cmd`, puis créer une **GitHub Release** avec l’asset `*-setup.exe`. Le bandeau de mise à jour ouvre la page de release (pas de remplacement in-app).
+To publish an update: bump `VERSION`, `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json` to the same number, run `Build.cmd`, then create a GitHub Release with the `*-setup.exe` asset.
 
-Architecture : l'UI (`ui/`) est servie telle quelle par Tauri ; `ui/tauri-bridge.js` recrée l'ancienne API `pywebview.api` au-dessus des commandes Rust (`src-tauri/src`). Détail fonction par fonction : [`docs/MIGRATION-TAURI.md`](docs/MIGRATION-TAURI.md). L'ancien host Python est conservé pour référence dans `_legacy-python/`.
+Architecture: Tauri serves the UI in `ui/` as is. `ui/tauri-bridge.js` rebuilds the former `pywebview.api` on top of the Rust commands in `src-tauri/src`. See [`docs/MIGRATION-TAURI.md`](docs/MIGRATION-TAURI.md) for the function-by-function mapping. The former Python host is kept for reference in `_legacy-python/`.
 
-## Version & mises à jour (optionnel)
-
-- Fichier version : `VERSION` à la racine (embarqué dans le binaire au build).
-- Au démarrage, vérif. **non bloquante** de `https://api.github.com/repos/Mr-Aurevo-X/UnitConvert/releases/latest`.
-- Appels réseau optionnels (faits par le binaire, jamais par la page) : taux devises Frankfurter (BCE) + vérif. GitHub Releases (désactivable dans **À propos**). Unités 100 % locales.
-
-## UI kit
-
-Chrome propriétaire : SoT `Dev Central Tree\02_Shared_Infrastructure\UI-proprietaire\` → `ui\vendor\pc-command-kit`  
-Sync : `.\scripts\Sync-All-UiKit.ps1` depuis la racine Dev Central Tree (**ne pas** éditer le vendor à la main).
+The window chrome comes from the shared PC Command UI kit in `ui/vendor/pc-command-kit`. Do not edit it by hand: it is synced from the kit's source.
 
 ## Stack
 
-Tauri v2 (Rust + WebView2) · installeur NSIS · HTML/JS · PC Command kit
+Tauri v2 (Rust + WebView2) · NSIS installer · HTML/JS · PC Command UI kit
 
-## Soutien / Support
+## Support
 
-Coups de pouce volontaires · optional tips (app remains free) :
+Optional tips, the app stays free:
 
-[![Crypto](https://img.shields.io/badge/Crypto-dons_·_tips-f7931a?style=for-the-badge&logo=bitcoin&logoColor=050807&labelColor=050807)](https://github.com/Mr-Aurevo-X#user-content-support)
+[![Crypto](https://img.shields.io/badge/Crypto-tips-f7931a?style=for-the-badge&logo=bitcoin&logoColor=050807&labelColor=050807)](https://github.com/Mr-Aurevo-X#user-content-support) · [Discord](https://discord.com/users/406891052516114442)
 
----
+## License
 
-Rêvée par **Mr-Aurevo-X**. Cursor a réalisé le rêve.
+UnitConvert is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). See also [NOTICE](NOTICE) and [TRADEMARK.md](TRADEMARK.md).
 
-[Discord](https://discord.com/users/406891052516114442) · [Crypto tips](https://github.com/Mr-Aurevo-X#user-content-support)
+Copyright (c) 2026 Mr-Aurevo-X.
