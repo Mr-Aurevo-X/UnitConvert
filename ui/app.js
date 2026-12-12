@@ -754,6 +754,7 @@
       renderCategoryTabs();
       renderUnitSelects();
       renderCurrencySelects();
+      renderRateBar();
       convertUnits();
       convertCurrency();
     } catch (_) {}
