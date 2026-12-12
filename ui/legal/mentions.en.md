@@ -1,15 +1,16 @@
 Legal notice — UnitConvert
+
 Product: UnitConvert
-Publisher: Mr-Aurevo-X
-Copyright © 2026 Mr-Aurevo-X. All rights reserved.
+Publisher: Mr-Aurevo-X — https://mr-aurevo-x.github.io
+Copyright (C) 2026 Mr-Aurevo-X
 
-“UnitConvert” means this showcase app. “Mr-Aurevo-X” means the publisher.
+UnitConvert is free software under GPL-3.0-or-later (GNU General Public License, version 3 or later). The full license text is in the LICENSE file installed with the app.
 
-Each window may show: “© 2026 Mr-Aurevo-X”. Full legal text lives in About.
+Source code: https://github.com/Mr-Aurevo-X/UnitConvert
+Code and releases hosted by: GitHub (Microsoft)
 
-Contact / repository: https://github.com/Mr-Aurevo-X/UnitConvert
-Release hosting: GitHub (Microsoft)
+Exchange rates: source European Central Bank (ECB), euro reference rates, fetched through the Frankfurter API (https://frankfurter.dev). Indicative rates, not financial advice.
 
-Software is free for non-commercial use (LICENSE), with no automatic updates and no commitment to future versions.
+Provided as is, without warranty. No automatic updates, no commitment to future versions.
 
-Optional support (click leaves the app): Discord, crypto tips.
+Optional support (a click leaves the app or copies an address): Discord, crypto tips. Donations are voluntary and are not a license fee.

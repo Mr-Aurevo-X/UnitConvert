@@ -1,38 +1,63 @@
-# Privacy Policy / GDPR — UnitConvert
+# Privacy — UnitConvert
 
-Publisher: Mr-Aurevo-X · Product: UnitConvert  
-Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+Publisher: Mr-Aurevo-X · Product: UnitConvert
 
-## 1. Publisher collection: none
+UnitConvert converts units and currencies on your computer. It has no account, no analytics,
+no telemetry and no crash reporting. Mr-Aurevo-X runs no server and receives nothing from the
+app.
 
-Mr-Aurevo-X does **not** collect personal data on its servers. There is **no** analytics tracker, **no** crash-reporting telemetry, **no** user account, and **no** background data mining operated by the publisher.
+## 1. Network
 
-Because the publisher does not gather, process, store, or transmit personal data to any Mr-Aurevo-X server, GDPR rights that assume a publisher-side filing (access / erasure on our servers) do not apply. You may uninstall the software and delete local settings at any time.
+Unit conversions never use the network. The app itself (its Rust side, never the page) makes
+only these requests:
 
-## 2. Architecture: local-first
+| When | Request | Who receives it | What is sent |
+|---|---|---|---|
+| The first time you open the **Currencies** tab after start-up, and each time you click **Refresh** | `GET https://api.frankfurter.dev/v1/latest` | Frankfurter, a free open-source exchange-rate API (<https://frankfurter.dev>) | Your IP address and the header `User-Agent: UnitConvert/<version> (+https://github.com/Mr-Aurevo-X/UnitConvert)`. No amount, no currency choice, no identifier. |
+| About one second after start-up, **only if** "Check for new versions on GitHub" is on in **About** (on by default) | `GET https://api.github.com/repos/Mr-Aurevo-X/UnitConvert/releases/latest` | GitHub (Microsoft) | Your IP address and the same `User-Agent` header. No identifier. |
 
-Execution is **local-first** on your machine (Windows; the interface is rendered by Microsoft Edge WebView2). Preferences live in the install folder and/or `%LOCALAPPDATA%\Mr-Aurevo-X`. Tool outputs are stored where you save them.
+Turn the version check off in **About**. If you never open the Currencies tab, UnitConvert
+makes no rate request.
 
-Some Mr-Aurevo-X apps use the network for specific features when **you** use them. The table below covers the whole suite: only the features that UnitConvert actually has apply to it, and its README says which ones.
+The amounts and values you type are never sent anywhere.
 
-## 3. Network exceptions (not publisher telemetry)
+Links you click open in your default browser and are then governed by those sites' own
+policies:
 
-| Component | Why | With whom |
-|-----------|-----|-----------|
-| Release notice | Compare local version to GitHub Latest (no download) | `api.github.com` |
-| Trad-X | Translation you request | Google Translate via `deep_translator` — **text leaves this PC** |
-| Traffic reputation | Opt-in lookup | URLhaus / AbuseIPDB (plus browser links to VirusTotal / Talos) |
-| NetAdmin / NetMap tests | Diagnostics you start | Hosts **you** type |
-| Local metrics dashboard | Live KPIs on Accueil | `127.0.0.1` only |
-| Discord / crypto tip buttons | Optional contact or donation | Those operators’ sites and privacy policies |
+- **Open on GitHub** (update banner): the release page on `github.com`;
+- **Discord**: `discord.com`;
+- **Crypto tips**: nothing is opened; the address you choose is copied to the clipboard.
 
-WifiKey shows keys already on the PC; they are not sent to Mr-Aurevo-X. Clipboard / cleanup / uninstall stay on local paths you confirm.
+### Exchange rate source
 
-## 4. Support links
+The rates are the euro foreign exchange reference rates of the **European Central Bank (ECB)**,
+fetched through Frankfurter. Source: European Central Bank, via <https://frankfurter.dev>. They
+are published once per working day, are **indicative only** and are **not financial advice**.
+When the app cannot reach Frankfurter, it uses the last rates it saved, or rates bundled with
+the app (dated in the app).
 
-Opening Discord is a **user-initiated** navigation under Discord’s policy. Crypto tip addresses are copied locally. This is not Mr-Aurevo-X telemetry.
+## 2. What is stored on this PC
 
-## 5. Contact
+| What | Where |
+|---|---|
+| Language, update-check choice (shared with other Mr-Aurevo-X apps; UnitConvert also reads the accent colour and theme from it) | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` |
+| A version you chose to skip in the update banner | `%LOCALAPPDATA%\Mr-Aurevo-X\unitconvert-settings.json` |
+| Last exchange rates received (offline cache) | `%LOCALAPPDATA%\Mr-Aurevo-X\deviseconvert-rates.json` |
+| Cache of the WebView2 browser engine | `%LOCALAPPDATA%\be.mraurevo.unitconvert\` |
+| Result you copy | The Windows clipboard |
 
-GitHub organization: https://github.com/Mr-Aurevo-X  
-Discord (optional): https://discord.com/users/406891052516114442
+UnitConvert keeps no history of your conversions. **About** lists the paths above.
+
+## 3. How to erase everything
+
+1. Uninstall UnitConvert from Windows Settings › Apps (or delete the portable `UnitConvert.exe`).
+2. Delete `%LOCALAPPDATA%\be.mraurevo.unitconvert\`,
+   `%LOCALAPPDATA%\Mr-Aurevo-X\unitconvert-settings.json` and
+   `%LOCALAPPDATA%\Mr-Aurevo-X\deviseconvert-rates.json`.
+3. Delete `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` only if no other Mr-Aurevo-X app
+   still uses it.
+
+## 4. Contact
+
+<https://github.com/Mr-Aurevo-X/UnitConvert/issues> (public) or, for security problems,
+[SECURITY.md](SECURITY.md) (private).

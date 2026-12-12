@@ -1,24 +1,31 @@
-Politique de confidentialité / RGPD — UnitConvert
+Confidentialité — UnitConvert
+
 Éditeur : Mr-Aurevo-X · Produit : UnitConvert
-Copyright © 2026 Mr-Aurevo-X. Tous droits réservés.
 
-1. Collecte par l’éditeur : aucune
-Mr-Aurevo-X ne collecte pas de données personnelles sur ses serveurs. Pas de tracker analytics, pas de télémétrie crash, pas de compte utilisateur.
+UnitConvert convertit unités et devises sur votre ordinateur. Pas de compte, pas de statistiques, pas de télémétrie, pas de rapport de plantage. Mr-Aurevo-X n'a aucun serveur et ne reçoit rien de l'app.
 
-Sans collecte ni transmission vers un serveur Mr-Aurevo-X, les droits RGPD qui supposent un fichier côté éditeur ne s’appliquent pas. Vous pouvez désinstaller et supprimer les réglages locaux à tout moment.
+1. Réseau
+Les conversions d'unités n'utilisent jamais le réseau. L'app elle-même (sa partie Rust, jamais la page) fait seulement ces requêtes :
+- Taux de change : la première fois que vous ouvrez l'onglet Devises après le démarrage, puis à chaque clic sur « Actualiser » : GET https://api.frankfurter.dev/v1/latest. Frankfurter (API libre de taux de change, https://frankfurter.dev) reçoit votre adresse IP et l'en-tête « User-Agent: UnitConvert/<version> (+https://github.com/Mr-Aurevo-X/UnitConvert) ». Aucun montant, aucune devise choisie, aucun identifiant.
+- Vérification des versions, seulement si « Vérifier les nouvelles versions sur GitHub » est activé dans À propos (activé par défaut) : environ une seconde après le démarrage, GET https://api.github.com/repos/Mr-Aurevo-X/UnitConvert/releases/latest. GitHub (Microsoft) reçoit votre adresse IP et le même en-tête User-Agent. Aucun identifiant.
+Décochez l'option dans À propos pour couper la vérification. Si vous n'ouvrez jamais l'onglet Devises, aucun taux n'est demandé.
+Les montants et valeurs saisis ne sont jamais envoyés.
+Liens cliqués, ouverts dans votre navigateur et soumis à la politique de ces sites : « Ouvrir sur GitHub » (github.com), « Discord » (discord.com). « Dons crypto » n'ouvre rien : l'adresse choisie est copiée dans le presse-papiers.
 
-2. Architecture local-first
-Conversion d’unités (locale) et de devises (taux BCE via Frankfurter + cache).
-Exécution locale (Tauri + WebView2). Préférences partagées possibles : %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json. Les unités n’utilisent pas le réseau. Les taux devises sont indicatifs, pas un conseil financier.
+Source des taux : Banque centrale européenne (BCE), taux de référence de l'euro, via Frankfurter. Publiés une fois par jour ouvré, indicatifs, ce n'est pas un conseil financier. Hors ligne, l'app utilise les derniers taux enregistrés, ou des taux embarqués (datés dans l'app).
 
-3. Exceptions réseau (pas de télémétrie éditeur)
-- Vérif. optionnelle GitHub Latest (toggle dans À propos) — lecture seule, pas de téléchargement.
-- Devises : Frankfurter (BCE / European Central Bank) en HTTPS quand vous actualisez les taux ; cache local hors ligne.
-- Boutons Discord / dons crypto : sites de ces opérateurs.
+2. Ce qui est enregistré sur ce PC
+- Langue et choix de vérification des versions (fichier partagé avec les autres apps Mr-Aurevo-X ; UnitConvert y lit aussi la couleur d'accent et le thème) : %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json
+- Version ignorée dans le bandeau de mise à jour : %LOCALAPPDATA%\Mr-Aurevo-X\unitconvert-settings.json
+- Derniers taux reçus (cache hors ligne) : %LOCALAPPDATA%\Mr-Aurevo-X\deviseconvert-rates.json
+- Cache du moteur WebView2 : %LOCALAPPDATA%\be.mraurevo.unitconvert\
+- Résultat copié : le presse-papiers Windows
+UnitConvert ne garde pas d'historique des conversions. La section « Chemins locaux » d'À propos liste ces emplacements.
 
-4. Liens de soutien
-Un clic Discord / dons crypto quitte l’app. Politiques de confidentialité de ces services.
+3. Tout effacer
+1) Désinstaller UnitConvert (Paramètres Windows › Applications) ou supprimer le UnitConvert.exe portable.
+2) Supprimer %LOCALAPPDATA%\be.mraurevo.unitconvert\, %LOCALAPPDATA%\Mr-Aurevo-X\unitconvert-settings.json et %LOCALAPPDATA%\Mr-Aurevo-X\deviseconvert-rates.json.
+3) Supprimer %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json seulement si aucune autre app Mr-Aurevo-X ne l'utilise.
 
-5. Contact
-GitHub : https://github.com/Mr-Aurevo-X/UnitConvert
-Discord (facultatif) : https://discord.com/users/406891052516114442
+4. Contact
+https://github.com/Mr-Aurevo-X/UnitConvert/issues (public) ; failles de sécurité : SECURITY.md (privé).

@@ -1,46 +1,35 @@
-# Security Policy — UnitConvert
+# Security policy — UnitConvert
 
-## Scope (EN)
+## Supported versions
 
-**UnitConvert** is a **local Windows** desktop tool (portable `.exe` / local UI).  
-There is **no** Mr-Aurevo-X backend and **no** telemetry.
+Only the latest release on <https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest>
+receives security fixes. Please check that a problem still exists there before reporting it.
 
-Outbound network (when it happens):
-- **Optional** read-only GitHub **Latest release** check when that preference is enabled
-- **Support / donate links** only when the user clicks (allowlisted)
-- **Currencies:** Frankfurter (ECB rates) over HTTPS when you refresh rates; local offline cache otherwise. Unit conversion stays fully local.
+## Reporting a vulnerability
 
-Official builds: only Releases on **https://github.com/Mr-Aurevo-X/UnitConvert**  
-Forks / modified copies are **not** covered by this policy.
+Please report security problems **privately**, never in a public issue, pull request or Discord
+message:
 
-## Périmètre (FR)
+1. Open <https://github.com/Mr-Aurevo-X/UnitConvert/security/advisories/new>
+   (repository → **Security** tab → **Report a vulnerability**).
+2. Describe the problem, the UnitConvert version, your Windows version and the steps to
+   reproduce. A proof of concept helps, but please do not include other people's data.
 
-Outil **local** Windows. Pas de serveur Mr-Aurevo-X, pas de télémétrie.
+What to expect: UnitConvert is a free project maintained by one person in their spare time. You
+will get an answer as soon as possible, usually within a few days. Fixes ship as a new release,
+credited to you in the release notes if you wish. There is no bug bounty.
 
-Sorties réseau possibles :
-- vérif. version GitHub **optionnelle** (si activée)
-- liens soutien / dons **au clic**
-- **Devises :** Frankfurter (taux BCE) en HTTPS quand tu actualises les taux ; sinon cache local. Les **unités** restent 100 % locales.
+## Scope
 
-Builds officiels uniquement : Releases de ce dépôt. Les forks modifiés ne sont **pas** couverts.
+In scope, for example:
 
-## Threat model
+- UnitConvert sending data over the network other than what [`PRIVACY.md`](PRIVACY.md)
+  describes (the only requests are the exchange rates from `api.frankfurter.dev` and the
+  optional version check to `api.github.com`);
+- a crafted response from the rate service or GitHub, or a tampered file in
+  `%LOCALAPPDATA%\Mr-Aurevo-X`, that leads to code execution or to script injection in the page;
+- the app opening a URL other than an official release page or the Discord link.
 
-**In scope:** bugs in this repo / official release that cause unexpected network use, unsafe file handling, or code execution beyond the intended UI.
-
-**Out of scope:** third-party modified builds, compromised user machines, SmartScreen warnings on unsigned binaries, accuracy of third-party FX rates (indicative only, not financial advice).
-
-## Reporting / Signalement
-
-Prefer a **private GitHub Security Advisory** on this repository.  
-Do **not** post exploit details in public issues.  
-Préférez une **advisory privée** GitHub.
-
-## Hardening (high level)
-
-- Local-first UI; no account; no forced cloud sync
-- User-initiated actions only for browser / donate links and rate refresh
-
-## Dependencies
-
-Review dependency alerts when enabled on this repository.
+Out of scope: the accuracy of exchange rates (indicative only), problems that need an attacker
+who already runs code as your Windows user, modified builds published by others, and the
+SmartScreen warning on unsigned builds.

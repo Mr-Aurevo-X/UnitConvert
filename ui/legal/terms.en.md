@@ -1,41 +1,28 @@
-# Terms of Use — UnitConvert
+Terms of use — UnitConvert
 
-Publisher: Mr-Aurevo-X  
-Product: UnitConvert  
-Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+Publisher: Mr-Aurevo-X · Product: UnitConvert
 
-These terms apply to **UnitConvert** (Mr-Aurevo-X showcase app). The English `LICENSE` (PolyForm Noncommercial 1.0.0) is the license grant. These terms add operational rules. They are not a second license.
+These terms describe how UnitConvert is provided. They do not restrict the rights the license gives you.
 
-## 1. License
+1. License
+UnitConvert is free software under the GNU General Public License, version 3 or (at your option) any later version (GPL-3.0-or-later, LICENSE file installed with the app). You may use it for any purpose, study and change it, and share it, changed or not, under the conditions of that license.
+Source code: https://github.com/Mr-Aurevo-X/UnitConvert
+Official builds: the GitHub Releases of that repository. Releases published before version 2.2.0 remain under their original license (PolyForm Noncommercial 1.0.0).
+The names "Mr-Aurevo-X" and "UnitConvert" and the icons: see TRADEMARK.md.
 
-Use is free for **non-commercial** purposes under `LICENSE`. Commercial resale, paid wrapping, paid SaaS, or sublicensing requires a separate written agreement.
+2. No warranty
+UnitConvert is provided AS IS, WITHOUT WARRANTY of any kind, to the extent permitted by law (sections 15 and 16 of the GPL). Check an important result before you rely on it.
+Exchange rates are the European Central Bank reference rates, fetched through Frankfurter. They are indicative, may be out of date (offline cache or bundled rates) and are not financial advice. Banks and exchange services apply their own rates and fees.
 
-Official binaries: GitHub Releases `Mr-Aurevo-X/UnitConvert`.
+3. No updates guaranteed
+No obligation to publish new versions. No automatic updates: when the optional check finds a newer release, the app only offers to open the release page. You install the new version yourself. The availability of the rate service is not guaranteed either.
+Windows may warn that the app is unknown: official builds are not code-signed. That is a SmartScreen reputation warning, not an antivirus verdict. Each release lists the SHA-256 of its files.
 
-You must keep copyright notices. You must not strip About / legal text.
+4. Donations
+Donations are voluntary. They are not a license fee: a donation buys no support, update or right. No refund is possible: a crypto transaction is irreversible. Check the address AND the network before you send. Copy addresses from the app or the official page https://github.com/Mr-Aurevo-X#user-content-support, never from a screenshot.
 
-## 2. No updates guaranteed
+5. Issues and contributions
+Issues are welcome (bugs, ideas). Pull requests are not accepted. Security problems: private reporting, see SECURITY.md.
 
-The software is delivered as a finished, standalone build. The publisher has **no obligation** to provide future versions. There is no in-app automatic updater. The app may show a notice when GitHub Latest is newer, with a browser link. You install a newer build yourself.
-
-## 3. As-is / as-available — total disclaimer
-
-THE SOFTWARE IS PROVIDED **AS IS** AND **AS AVAILABLE**, WITHOUT WARRANTY OF ANY KIND.
-
-You assume **100%** of the risk for how you run and configure the program. Mr-Aurevo-X is not liable for altered third-party forks.
-
-## 4. User responsibility
-
-Use the app for its intended purpose (UnitConvert). Any network behavior is described in the privacy policy.
-
-## 5. Optional support
-
-Discord and crypto tip links are **voluntary**. Donations are not a license fee and do not buy support or updates. Clicking those links leaves the local app.
-
-## 6. Closed inner-source
-
-Public repositories are **read-only distributions**. External pull requests and issues are not accepted.
-
-## 7. Governing law
-
-French law. Disputes: competent courts of the publisher’s domicile, subject to mandatory consumer rules.
+6. Governing law
+French law, subject to the mandatory consumer protection rules of your country.

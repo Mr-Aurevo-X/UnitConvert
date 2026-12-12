@@ -43,7 +43,7 @@ Pas de bundler : `frontendDist = "../ui"`, aucun `npm run build`.
 
 Tout le réseau passe par Rust : le webview n'a accès à aucun domaine externe.
 CSP : `default-src 'self'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'`.
-Domaines contactés par le binaire : `api.frankfurter.app` (→ redirection `api.frankfurter.dev`) et `api.github.com` (si la vérif. de version est active), comme avant.
+Domaines contactés par le binaire : `api.frankfurter.dev` (appelé directement depuis la 2.2.0 ; `api.frankfurter.app` redirige vers lui) et `api.github.com` (si la vérif. de version est active).
 
 ## Hors périmètre
 
