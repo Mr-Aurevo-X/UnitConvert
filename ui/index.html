@@ -41,10 +41,10 @@
     </div>
     <div class="nav-spacer pywebview-drag-region" aria-hidden="true"></div>
     <div class="nav-right">
-      <div class="win-controls" role="group" aria-label="Fenêtre">
-        <button type="button" class="win-btn" id="winMin" title="Réduire" aria-label="Réduire">min</button>
-        <button type="button" class="win-btn" id="winMax" title="Agrandir" aria-label="Agrandir">max</button>
-        <button type="button" class="win-btn win-close" id="winClose" title="Fermer" aria-label="Fermer">close</button>
+      <div class="win-controls" role="group" aria-label="Fenêtre" data-i18n-aria="winGroup">
+        <button type="button" class="win-btn" id="winMin" title="Réduire" aria-label="Réduire" data-i18n-title="winMinTitle" data-i18n-aria="winMinTitle">min</button>
+        <button type="button" class="win-btn" id="winMax" title="Agrandir" aria-label="Agrandir" data-i18n-title="winMaxTitle" data-i18n-aria="winMaxTitle">max</button>
+        <button type="button" class="win-btn win-close" id="winClose" title="Fermer" aria-label="Fermer" data-i18n-title="winCloseTitle" data-i18n-aria="winCloseTitle" data-i18n="winCloseLabel">fermer</button>
       </div>
     </div>
   </header>
@@ -68,7 +68,7 @@
         </div>
       </div>
       <div class="badge-row" id="badgeRow">
-        <span class="badge">LOCAL</span>
+        <span class="badge" data-i18n="badgeLocal">LOCAL</span>
 </div>
       <div class="feature-desc" id="featureDesc">
         <strong data-i18n="featuresTitle">Catégories</strong>
@@ -86,11 +86,11 @@
         Détail légal, chemins locaux et options réseau : À propos.
       </p>
       <p class="copyright" data-i18n="copyright">Copyright (C) 2026 Mr-Aurevo-X — logiciel libre, GPL-3.0-or-later</p>
-      <div class="hub-support" aria-label="Soutien optionnel">
+      <div class="hub-support" aria-label="Soutien optionnel" data-i18n-aria="supportAria">
         <p class="hub-support-note" data-i18n="supportNote">Si le boulot te plaît, un café — sinon profite.</p>
         <div class="hub-support-links">
           <button type="button" class="hub-support-btn" data-support="discord" title="Discord">Discord</button>
-            <button type="button" class="hub-support-btn" data-support="crypto" data-i18n="supportCrypto" title="Dons crypto">Dons crypto</button>
+            <button type="button" class="hub-support-btn" data-support="crypto" data-i18n="supportCrypto" title="Dons crypto" data-i18n-title="supportCrypto">Dons crypto</button>
         </div>
       </div>
       <button type="button" class="btn about-btn" id="btnAbout" data-i18n="btnAbout">À propos</button>
@@ -128,7 +128,7 @@
               <input id="fromValue" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1" />
               <select id="fromUnit"></select>
             </label>
-            <button type="button" class="btn swap-btn" id="btnSwap" title="Inverser" aria-label="Inverser">⇅</button>
+            <button type="button" class="btn swap-btn" id="btnSwap" title="Inverser" aria-label="Inverser" data-i18n-title="swapTitle" data-i18n-aria="swapTitle">⇅</button>
             <label class="field conv-field">
               <span data-i18n="toLabel">Vers</span>
               <input id="toValue" type="text" readonly value="" />
@@ -162,7 +162,7 @@
               <input id="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="100" />
               <select id="fromCode"></select>
             </label>
-            <button type="button" class="btn swap-btn" id="btnSwapCurrency" title="Inverser" aria-label="Inverser">⇅</button>
+            <button type="button" class="btn swap-btn" id="btnSwapCurrency" title="Inverser" aria-label="Inverser" data-i18n-title="swapTitle" data-i18n-aria="swapTitle">⇅</button>
             <label class="field conv-field">
               <span data-i18n="resultLabel">Résultat</span>
               <input id="result" type="text" readonly value="" />
@@ -202,25 +202,25 @@
       </label>
       <p class="about-note" id="aboutUpdateHint" data-i18n="aboutHintOn">Quand activé : un appel API GitHub au démarrage (lecture seule, pas de téléchargement).</p>
 
-      <div class="about-repo" aria-label="Dépôt GitHub">
+      <div class="about-repo" aria-label="Dépôt GitHub" data-i18n-aria="aboutRepoAria">
         <label class="about-repo-label" for="aboutRepoUrl" data-i18n="aboutRepoLabel">Code source et versions (GitHub)</label>
         <div class="about-repo-row">
           <input type="text" id="aboutRepoUrl" class="about-repo-input" readonly
             value="https://github.com/Mr-Aurevo-X/UnitConvert" spellcheck="false" />
-          <button type="button" class="btn accent" id="btnCopyRepo" data-i18n="btnCopyRepo" title="Copier l’URL">Copier</button>
+          <button type="button" class="btn accent" id="btnCopyRepo" data-i18n="btnCopyRepo" title="Copier l’URL" data-i18n-title="btnCopyRepoTitle">Copier</button>
         </div>
         <p class="about-note" id="aboutCopyHint" hidden data-i18n="aboutCopied">Lien copié.</p>
       </div>
 
 
-      <div class="about-paths" id="aboutPaths" aria-label="Chemins locaux">
+      <div class="about-paths" id="aboutPaths" aria-label="Chemins locaux" data-i18n-aria="aboutPathsAria">
         <p class="about-repo-label" data-i18n="aboutPathsTitle">Chemins locaux (désinstall / ménage)</p>
         <p class="about-note" data-i18n="aboutPathsIntro">Identifie clairement quoi supprimer. Les préférences partagées Mr-Aurevo-X restent si d’autres apps les utilisent.</p>
         <div class="about-paths-list" id="aboutPathsList"></div>
         <p class="about-note" id="aboutPathCopyHint" hidden data-i18n="aboutPathCopied">Chemin copié.</p>
       </div>
 
-      <div class="about-legal-links" role="group" aria-label="Documents légaux">
+      <div class="about-legal-links" role="group" aria-label="Documents légaux" data-i18n-aria="aboutLegalAria">
         <button type="button" class="btn ghost" data-legal="terms" data-i18n="aboutLegalTerms">CGU</button>
         <button type="button" class="btn ghost" data-legal="privacy" data-i18n="aboutLegalPrivacy">Confidentialité</button>
         <button type="button" class="btn ghost" data-legal="mentions" data-i18n="aboutLegalMentions">Mentions</button>

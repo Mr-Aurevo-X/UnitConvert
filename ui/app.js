@@ -66,6 +66,21 @@
       btnEnableUpdateCheck: "Réactiver la vérif. GitHub",
       aboutNetNote: "Unités 100% locales. Hors machine optionnel : devises Frankfurter (BCE) + vérif. GitHub Releases (désactivable ci-dessous).",
       btnClose: "Fermer",
+      winGroup: "Fenêtre",
+      winMinTitle: "Réduire",
+      winMaxTitle: "Agrandir",
+      winCloseTitle: "Fermer",
+      winCloseLabel: "fermer",
+      swapTitle: "Inverser",
+      supportAria: "Soutien optionnel",
+      supportCrypto: "Dons crypto",
+      badgeLocal: "LOCAL",
+      aboutRepoAria: "Dépôt GitHub",
+      btnCopyRepoTitle: "Copier l’URL",
+      aboutPathsAria: "Chemins locaux",
+      aboutLegalAria: "Documents légaux",
+      legalLoadError: "Impossible de charger {file}",
+      convertError: "Conversion impossible",
       updateTitle: "Nouvelle version disponible",
       updateDetail: "v{local} → v{remote}",
       btnUpdate: "Mettre à jour",
@@ -158,6 +173,21 @@
       btnEnableUpdateCheck: "Enable GitHub update check",
       aboutNetNote: "Units 100% local. Optional off-machine: Frankfurter (ECB) rates + GitHub Releases check (disable below).",
       btnClose: "Close",
+      winGroup: "Window",
+      winMinTitle: "Minimize",
+      winMaxTitle: "Maximize",
+      winCloseTitle: "Close",
+      winCloseLabel: "close",
+      swapTitle: "Swap",
+      supportAria: "Optional support",
+      supportCrypto: "Crypto tips",
+      badgeLocal: "LOCAL",
+      aboutRepoAria: "GitHub repository",
+      btnCopyRepoTitle: "Copy the URL",
+      aboutPathsAria: "Local paths",
+      aboutLegalAria: "Legal documents",
+      legalLoadError: "Could not load {file}",
+      convertError: "Conversion failed",
       updateTitle: "New version available",
       updateDetail: "v{local} → v{remote}",
       btnUpdate: "Update",
@@ -346,7 +376,7 @@
       }
       if (el.badgeRow) {
         el.badgeRow.innerHTML =
-          `<span class="badge">LOCAL</span>`;
+          `<span class="badge">${t("badgeLocal")}</span>`;
       }
       if (el.legalStrip) {
         el.legalStrip.innerHTML =
@@ -436,7 +466,7 @@
     try {
       const res = await api.convert(state.category, value, state.fromUnit, state.toUnit);
       if (!res || !res.ok) {
-        setStatus((res && res.error) || "—");
+        setStatus(t("convertError"));
         return;
       }
       state.result = res.result;
@@ -445,8 +475,8 @@
         `${formatNum(value)} ${state.fromUnit} = ${formatNum(res.result)} ${state.toUnit}`;
       setStatus(t("ready"));
       renderCommon(value);
-    } catch (e) {
-      setStatus(String((e && e.message) || e));
+    } catch (_) {
+      setStatus(t("convertError"));
     }
   }
 
@@ -513,9 +543,17 @@
     }
   }
 
+  function currencyName(c) {
+    try {
+      const name = new Intl.DisplayNames([suiteLang === "en" ? "en" : "fr"], { type: "currency" }).of(c.code);
+      if (name && name !== c.code) return name;
+    } catch (_) {}
+    return c.name;
+  }
+
   function renderCurrencySelects() {
-    fillSelect(el.fromCode, state.currencies, state.currencyFrom, (c) => `${c.code} — ${c.name}`);
-    fillSelect(el.toCode, state.currencies, state.currencyTo, (c) => `${c.code} — ${c.name}`);
+    fillSelect(el.fromCode, state.currencies, state.currencyFrom, (c) => `${c.code} — ${currencyName(c)}`);
+    fillSelect(el.toCode, state.currencies, state.currencyTo, (c) => `${c.code} — ${currencyName(c)}`);
   }
 
   function convertCurrency() {
@@ -722,7 +760,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn accent";
-      btn.textContent = typeof t === "function" ? t("btnCopyPath") : "Copier";
+      btn.textContent = t("btnCopyPath");
       btn.addEventListener("click", async (ev) => {
         ev.preventDefault();
         try {
@@ -735,7 +773,7 @@
           }
           if (pathHint) {
             pathHint.hidden = false;
-            pathHint.textContent = typeof t === "function" ? t("aboutPathCopied") : "Chemin copié.";
+            pathHint.textContent = t("aboutPathCopied");
             setTimeout(() => { pathHint.hidden = true; }, 1600);
           }
         } catch (_) {}
@@ -852,7 +890,7 @@
         const file = `${kind}.${lang}.md`;
         try {
           const res = await fetch(`legal/${file}`, { cache: "no-store" });
-          body.textContent = res.ok ? await res.text() : `Impossible de charger ${file}`;
+          body.textContent = res.ok ? await res.text() : t("legalLoadError").replace("{file}", file);
           body.hidden = false;
         } catch (err) {
           body.textContent = String(err);
