@@ -12,7 +12,9 @@ use serde_json::{json, Map, Value};
 
 use crate::settings;
 
-const FRANKFURTER_URL: &str = "https://api.frankfurter.app/latest";
+// api.frankfurter.app now answers with a 301 to this address: call it directly so the
+// request reaches a single host.
+const FRANKFURTER_URL: &str = "https://api.frankfurter.dev/v1/latest";
 const USER_AGENT: &str = "UnitConvert/1.1 (+https://github.com/Mr-Aurevo-X/UnitConvert)";
 const CACHE_NAME: &str = "deviseconvert-rates.json";
 const MAX_BODY: usize = 256_000;
