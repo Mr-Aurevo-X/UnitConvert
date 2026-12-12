@@ -1,13 +1,10 @@
 /**
- * Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
- * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2026 Mr-Aurevo-X
  * Author: Mr-Aurevo-X · https://github.com/Mr-Aurevo-X
  */
 /**
- * UnitConvert — UI (proprietary)
- * © 2026 Mr-Aurevo-X · UnitConvert · free · updates not guaranteed
- * Units 100% local · currencies via Frankfurter (ex-DeviseConvert)
- * All rights reserved. Do not strip copyright notices.
+ * UnitConvert UI: units 100% local, currencies via Frankfurter (ECB rates).
  */
 (() => {
   "use strict";

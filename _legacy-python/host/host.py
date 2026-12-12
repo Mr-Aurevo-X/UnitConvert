@@ -1,12 +1,11 @@
-# Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
-# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 # Author: Mr-Aurevo-X · https://github.com/Mr-Aurevo-X
 
 """UnitConvert — convertisseur d'unités + devises (Frankfurter BCE).
 
 © 2026 Mr-Aurevo-X · UnitConvert · free · updates not guaranteed
 Unités 100 % locales ; devises via Frankfurter (cache deviseconvert-rates.json).
-All rights reserved. Redistribution / reverse engineering without written consent forbidden.
 """
 # © 2026 Mr-Aurevo-X · UnitConvert · free · updates not guaranteed
 from __future__ import annotations

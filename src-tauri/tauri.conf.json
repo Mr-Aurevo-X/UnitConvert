@@ -30,8 +30,11 @@
     "targets": ["nsis"],
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
     "publisher": "Mr-Aurevo-X",
-    "copyright": "Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.",
-    "shortDescription": "Convertisseur d'unités et de devises",
+    "copyright": "Copyright (C) 2026 Mr-Aurevo-X",
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "../LICENSE",
+    "shortDescription": "Unit and currency converter",
+    "longDescription": "UnitConvert: unit and currency converter by Mr-Aurevo-X. Free software under GPL-3.0-or-later, source code at https://github.com/Mr-Aurevo-X/UnitConvert.",
     "windows": {
       "nsis": {
         "installMode": "currentUser",

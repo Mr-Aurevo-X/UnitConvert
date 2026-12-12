@@ -1,5 +1,5 @@
-// Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
-// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 // JS port (ui/units.js) must give the exact same doubles as the legacy Python host.
 const test = require("node:test");
 const assert = require("node:assert/strict");

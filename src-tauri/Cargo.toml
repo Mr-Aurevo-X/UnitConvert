@@ -1,10 +1,11 @@
 [package]
 name = "unitconvert"
 version = "2.1.1"
-description = "UnitConvert, convertisseur d'unités et de devises"
+description = "UnitConvert, unit and currency converter"
 authors = ["Mr-Aurevo-X"]
-license = "PolyForm-Noncommercial-1.0.0"
+license = "GPL-3.0-or-later"
 repository = "https://github.com/Mr-Aurevo-X/UnitConvert"
+homepage = "https://mr-aurevo-x.github.io"
 edition = "2021"
 rust-version = "1.92"
 
