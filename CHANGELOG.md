@@ -13,6 +13,8 @@
 - Fix: the Discord and crypto tips buttons opened their target twice per click.
 - Issues are welcome; pull requests are not accepted (issue templates added, the auto-close workflow removed).
 - The build script no longer syncs the UI kit from a folder outside the repository.
+- The binaries no longer contain the builder's user folder (source paths are remapped at build time).
+- The former Python version (`_legacy-python/`) is removed from the repository; it stays in the Git history and in the releases up to v2.0.2.
 
 ## 2.1.1 and earlier
 
