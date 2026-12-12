@@ -31,6 +31,7 @@
       legalLocal:
         "100% sans télémétrie — seule connexion : vérif. versions + taux de conversion",
       aboutTitle: "À propos — UnitConvert",
+      aboutCraftedBy: "1 app = 100 % fait main par Mr-Aurevo-X",
       aboutBody:
         "Convertisseur d'unités et de devises Mr-Aurevo-X. Unités 100% locales ; devises via Frankfurter (BCE), cache hors ligne. Gratuit, sans compte ni clé API. Mise à jour non garantie.",
       aboutRights:
@@ -125,6 +126,7 @@
       legalLocal:
         "100% no telemetry — only network: version check + conversion rates",
       aboutTitle: "About — UnitConvert",
+      aboutCraftedBy: "1 app = 100% handmade by Mr-Aurevo-X",
       aboutBody:
         "Mr-Aurevo-X unit and currency converter. Units 100% local; currencies via Frankfurter (ECB), offline cache. Free, no account or API key. Updates not guaranteed.",
       aboutRights:
@@ -976,6 +978,14 @@
   document.getElementById("btnCopyRepo")?.addEventListener("click", (ev) => {
     ev.preventDefault();
     copyAboutRepo();
+  });
+  const aboutTitle = document.querySelector("#aboutDialog h3");
+  let aboutTitleClicks = 0;
+  aboutTitle?.addEventListener("click", () => {
+    aboutTitleClicks += 1;
+    if (aboutTitleClicks < 5) return;
+    aboutTitleClicks = 0;
+    aboutTitle.textContent = `${t("aboutTitle")} · ${t("aboutCraftedBy")}`;
   });
   document.getElementById("aboutRepoUrl")?.addEventListener("focus", (ev) => {
     try { ev.target.select(); } catch (_) {}
