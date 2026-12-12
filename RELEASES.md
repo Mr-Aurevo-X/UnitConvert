@@ -9,7 +9,7 @@ Each release carries:
 | Asset | What it is |
 |:--|:--|
 | `UnitConvert_<version>_x64-setup.exe` | **Recommended.** NSIS installer: per-user install (no admin), Start-menu shortcut, uninstaller. |
-| `UnitConvert_2.2.0_x64-setup.zip` | **2.2.0 only.** A zip that holds only the installer above. Versions 2.0.2 and earlier look for `UnitConvert.exe` or, failing that, any `.zip` in the release; without one they would never announce 2.2.0. Their old in-app update (1.0.0 to 1.3.5) finds no `UnitConvert.exe` in this zip and stops with an error, without touching the installed app. This zip will be gone from the next release. |
+| `UnitConvert_2.2.0_x64-setup.zip` | **2.2.0 only.** A zip that holds only the installer above. Versions 2.0.2 and earlier look for `UnitConvert.exe` or, failing that, any `.zip` in the release; without one they would never announce 2.2.0. Their old in-app update (1.0.0 to 1.3.5) finds no `UnitConvert.exe` in this zip and stops with an error, without touching the installed app. It may leave the downloaded zip in a `unitconvert-upd-*` folder under `%TEMP%`, which is safe to delete. This zip will be gone from the next release. |
 
 UnitConvert 2.1.0 and later never download updates: when the optional version check finds a newer release, it only offers to open the release page.
 
