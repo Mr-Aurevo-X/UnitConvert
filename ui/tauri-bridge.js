@@ -86,13 +86,9 @@
     get_version: () => invoke("get_version"),
     get_update_prefs: () => invoke("get_update_prefs"),
     set_update_check_pref: (enabled = true) => invoke("set_update_check_pref", { enabled: !!enabled }),
-    set_check_updates: (enabled = true) => invoke("set_update_check_pref", { enabled: !!enabled }),
     check_for_update: () => invoke("check_for_update"),
     dismiss_update: (version = "") => invoke("dismiss_update", { version: String(version || "") }),
     open_release_page: (url = "") => invoke("open_release_page", { url: String(url || "") }),
-    // In-app exe replacement is gone: updates ship as a new *-setup.exe (NSIS).
-    apply_update: async () => ({ ok: false, applied: false, error: "installer_only" }),
-    set_auto_update: async () => ({ ok: true, autoUpdate: false }),
 
     // --- about / support ---
     get_about_local_paths: () => invoke("get_about_local_paths"),

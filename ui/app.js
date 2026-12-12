@@ -26,15 +26,9 @@
       featuresCurrency:
         "EUR, USD, GBP, CHF, CAD, AUD, JPY, CNY… — taux BCE en direct (Frankfurter), cache hors ligne, inversion, copie.",
       privacy: "Détail légal, chemins locaux et options réseau : À propos.",
-      badgeFree: "100% gratuit",
       badgeEcb: "Taux BCE",
       legalFree: "100% gratuit",
       legalLocal:
-        "100% sans télémétrie — seule connexion : vérif. versions + taux de conversion",
-      legalRates:
-        "100% sans télémétrie — seule connexion : vérif. versions + taux de conversion",
-      legalOffline: "Cache local des taux si hors ligne",
-      legalUpdates:
         "100% sans télémétrie — seule connexion : vérif. versions + taux de conversion",
       aboutTitle: "À propos — UnitConvert",
       aboutBody:
@@ -61,9 +55,6 @@
       aboutPathsIntro: "Identifie clairement quoi supprimer. Les préférences partagées Mr-Aurevo-X restent si d’autres apps les utilisent.",
       aboutPathCopied: "Chemin copié.",
       btnCopyPath: "Copier",
-      btnDisableUpdateCheck: "Désactiver la vérif. GitHub",
-      btnEnableUpdateCheck: "Réactiver la vérif. GitHub",
-      aboutNetNote: "Unités 100% locales. Hors machine optionnel : devises Frankfurter (BCE) + vérif. GitHub Releases (désactivable ci-dessous).",
       btnClose: "Fermer",
       winGroup: "Fenêtre",
       winMinTitle: "Réduire",
@@ -82,11 +73,7 @@
       convertError: "Conversion impossible",
       updateTitle: "Nouvelle version disponible",
       updateDetail: "v{local} → v{remote}",
-      btnUpdate: "Mettre à jour",
       btnLater: "Plus tard",
-      updateApplying: "Mise à jour des sources…",
-      updateDone: "Sources à jour — relancez Lancer.bat",
-      updateFail: "Mise à jour impossible",
       hostMissing: "Host indisponible",
       ready: "Prêt",
       fromLabel: "De",
@@ -133,15 +120,9 @@
       featuresCurrency:
         "EUR, USD, GBP, CHF, CAD, AUD, JPY, CNY… — live ECB rates (Frankfurter), offline cache, invert, copy.",
       privacy: "Legal details, local paths and network options: About.",
-      badgeFree: "100% free",
       badgeEcb: "ECB rates",
       legalFree: "100% free",
       legalLocal:
-        "100% no telemetry — only network: version check + conversion rates",
-      legalRates:
-        "100% no telemetry — only network: version check + conversion rates",
-      legalOffline: "Local rates cache when offline",
-      legalUpdates:
         "100% no telemetry — only network: version check + conversion rates",
       aboutTitle: "About — UnitConvert",
       aboutBody:
@@ -168,9 +149,6 @@
       aboutPathsIntro: "Clear labels for what to remove. Shared Mr-Aurevo-X prefs stay if other apps use them.",
       aboutPathCopied: "Path copied.",
       btnCopyPath: "Copy",
-      btnDisableUpdateCheck: "Disable GitHub update check",
-      btnEnableUpdateCheck: "Enable GitHub update check",
-      aboutNetNote: "Units 100% local. Optional off-machine: Frankfurter (ECB) rates + GitHub Releases check (disable below).",
       btnClose: "Close",
       winGroup: "Window",
       winMinTitle: "Minimize",
@@ -189,11 +167,7 @@
       convertError: "Conversion failed",
       updateTitle: "New version available",
       updateDetail: "v{local} → v{remote}",
-      btnUpdate: "Update",
       btnLater: "Later",
-      updateApplying: "Updating sources…",
-      updateDone: "Sources updated — relaunch Lancer.bat",
-      updateFail: "Update failed",
       hostMissing: "Host unavailable",
       ready: "Ready",
       fromLabel: "From",
@@ -294,7 +268,6 @@
     updateBanner: document.getElementById("updateBanner"),
     updateTitle: document.getElementById("updateTitle"),
     updateDetail: document.getElementById("updateDetail"),
-    btnUpdateNow: document.getElementById("btnUpdateNow"),
     btnUpdateLater: document.getElementById("btnUpdateLater"),
   };
 
@@ -644,20 +617,6 @@
     }
   }
 
-  function applyAccent(hex) {
-    const accent = String(hex || "#3ec7ff").trim();
-    if (!(accent.startsWith("#") && (accent.length === 4 || accent.length === 7))) return;
-    let h = accent.slice(1);
-    if (h.length === 3) h = h.split("").map((c) => c + c).join("");
-    const r = parseInt(h.slice(0, 2), 16);
-    const g = parseInt(h.slice(2, 4), 16);
-    const b = parseInt(h.slice(4, 6), 16);
-    const root = document.documentElement;
-    root.style.setProperty("--accent", accent);
-    root.style.setProperty("--accent-dim", `rgba(${r}, ${g}, ${b}, 0.2)`);
-    root.style.setProperty("--accent-glow", `rgba(${r}, ${g}, ${b}, 0.4)`);
-  }
-
   async function bootSuite(api) {
     const suite = window.MrAurevoXSuite;
     if (suite) {
@@ -665,14 +624,6 @@
       suiteLang = settings.language === "en" ? "en" : "fr";
       suite.applyAccent(settings.accent);
       suite.applyI18n(suiteLang, SUITE_I18N);
-      return;
-    }
-    if (api && api.get_suite_settings) {
-      try {
-        const s = await api.get_suite_settings();
-        if (s && s.accent) applyAccent(s.accent);
-        if (s && s.language === "en") suiteLang = "en";
-      } catch (_) {}
     }
   }
 
@@ -688,7 +639,6 @@
       btn.textContent = t(key);
     });
     if (el.updateTitle) el.updateTitle.textContent = t("updateTitle");
-    if (el.btnUpdateNow) el.btnUpdateNow.textContent = t("btnUpdate");
     if (el.btnUpdateLater) el.btnUpdateLater.textContent = t("btnLater");
     updateSidebarForMode();
   }
@@ -707,27 +657,14 @@
     if (el.updateBanner) el.updateBanner.hidden = true;
   }
 
-  
-  let updateCheckEnabled = true;
-
-  
-  
-  function aboutLangIsEn() {
-    try {
-      if (typeof suiteLang === "string") return suiteLang === "en";
-      if (typeof state !== "undefined" && state && state.lang === "en") return true;
-    } catch (_) {}
-    return false;
-  }
-
   async function refreshAboutLocalPaths(api) {
     const list = document.getElementById("aboutPathsList");
     const pathHint = document.getElementById("aboutPathCopyHint");
     const title = document.querySelector("#aboutPaths .about-repo-label");
     const intro = document.querySelector("#aboutPaths > .about-note:not(#aboutPathCopyHint)");
     if (!list) return;
-    if (title && typeof t === "function") title.textContent = t("aboutPathsTitle");
-    if (intro && typeof t === "function") intro.textContent = t("aboutPathsIntro");
+    if (title) title.textContent = t("aboutPathsTitle");
+    if (intro) intro.textContent = t("aboutPathsIntro");
     list.replaceChildren();
     let paths = [];
     try {
@@ -736,7 +673,7 @@
         if (r && Array.isArray(r.paths)) paths = r.paths;
       }
     } catch (_) {}
-    const en = aboutLangIsEn();
+    const en = suiteLang === "en";
     for (const entry of paths) {
       if (!entry || !entry.path) continue;
       const item = document.createElement("div");
@@ -800,30 +737,26 @@
   async function setAppLanguage(lang) {
     const next = lang === "en" ? "en" : "fr";
     try {
-      const api = typeof apiReady === "function" ? await apiReady() : (window.pywebview && window.pywebview.api);
+      const api = await apiReady();
       if (api && api.set_suite_language) await api.set_suite_language(next);
     } catch (_) {}
-    if (typeof suiteLang !== "undefined") suiteLang = next;
-    try { if (typeof state !== "undefined" && state) state.lang = next; } catch (_) {}
+    suiteLang = next;
     document.documentElement.lang = next;
     syncLangSwitch(next);
     const suiteApi = window.MrAurevoXSuite || window.suite;
     if (suiteApi && typeof suiteApi.applyI18n === "function" && typeof SUITE_I18N !== "undefined") {
       suiteApi.applyI18n(next, SUITE_I18N);
     }
-    if (typeof refreshLabels === "function") refreshLabels();
-    if (typeof applyLabels === "function") applyLabels();
-    if (typeof refreshChromeLabels === "function") refreshChromeLabels();
+    refreshChromeLabels();
     try {
-      if (typeof updateSidebarForMode === "function") updateSidebarForMode();
-      if (typeof renderCategoryTabs === "function") renderCategoryTabs();
-      if (typeof renderUnitSelects === "function") renderUnitSelects();
-      if (typeof renderCurrencySelects === "function") renderCurrencySelects();
-      if (typeof convertUnits === "function") convertUnits();
-      if (typeof convertCurrency === "function") convertCurrency();
+      renderCategoryTabs();
+      renderUnitSelects();
+      renderCurrencySelects();
+      convertUnits();
+      convertCurrency();
     } catch (_) {}
     try {
-      const api = typeof apiReady === "function" ? await apiReady() : (window.pywebview && window.pywebview.api);
+      const api = await apiReady();
       await refreshUpdateCheckButton(api);
       await fillAboutRepo(api);
       await refreshAboutLocalPaths(api);
@@ -841,7 +774,7 @@
         if (r && r.version) ver = r.version;
       }
     } catch (_) {}
-    const tpl = typeof t === "function" ? t("aboutVersion") : "Version {ver}";
+    const tpl = t("aboutVersion");
     el.textContent = tpl.replace("{ver}", ver);
   }
 
@@ -857,11 +790,11 @@
       }
     } catch (_) {}
     chk.checked = enabled;
-    if (hint && typeof t === "function") hint.textContent = enabled ? t("aboutHintOn") : t("aboutHintOff");
+    if (hint) hint.textContent = enabled ? t("aboutHintOn") : t("aboutHintOff");
   }
 
-  async function wireRuleshubAbout() {
-    const api = typeof apiReady === "function" ? await apiReady() : (window.pywebview && window.pywebview.api);
+  async function wireAbout() {
+    const api = await apiReady();
     await refreshGithubUpdateToggle(api);
     await refreshAboutVersion(api);
     const chk = document.getElementById("chkGithubUpdates");
@@ -871,10 +804,9 @@
         const enabled = !!chk.checked;
         try {
           if (api && api.set_update_check_pref) await api.set_update_check_pref(enabled);
-          else if (api && api.set_check_updates) await api.set_check_updates(enabled);
         } catch (_) {}
         const hint = document.getElementById("aboutUpdateHint");
-        if (hint && typeof t === "function") hint.textContent = enabled ? t("aboutHintOn") : t("aboutHintOff");
+        if (hint) hint.textContent = enabled ? t("aboutHintOn") : t("aboutHintOff");
       });
     }
     document.querySelectorAll("[data-legal]").forEach((btn) => {
@@ -900,7 +832,7 @@
   }
 
   async function openReleaseInBrowser() {
-    const api = typeof apiReady === "function" ? await apiReady() : (window.pywebview && window.pywebview.api);
+    const api = await apiReady();
     let url = "";
     try {
       if (window.__pendingReleaseUrl) url = window.__pendingReleaseUrl;
@@ -947,7 +879,7 @@
       }
       if (hint) {
         hint.hidden = false;
-        hint.textContent = typeof t === "function" ? t("aboutCopied") : "Lien copié.";
+        hint.textContent = t("aboutCopied");
         setTimeout(() => { hint.hidden = true; }, 1600);
       }
     } catch (_) {}
@@ -955,38 +887,10 @@
 
   async function refreshUpdateCheckButton(api) {
     try { await refreshGithubUpdateToggle(api); } catch (_) {}
-    // legacy button (if still present)
-
-    const btn = document.getElementById("btnToggleUpdateCheck");
-    const note = document.querySelector(".about-net");
-    if (!btn) return;
-    try {
-      if (api && api.get_update_prefs) {
-        const prefs = await api.get_update_prefs();
-        if (prefs && prefs.ok) updateCheckEnabled = prefs.checkUpdates !== false;
-      }
-    } catch (_) {}
-    btn.textContent = updateCheckEnabled
-      ? (typeof t === "function" ? t("btnDisableUpdateCheck") : "Désactiver la vérif. GitHub")
-      : (typeof t === "function" ? t("btnEnableUpdateCheck") : "Réactiver la vérif. GitHub");
-    if (note && typeof t === "function") note.textContent = t("aboutNetNote");
     const repoLbl = document.querySelector('label[for="aboutRepoUrl"]');
     const btnCopy = document.getElementById("btnCopyRepo");
-    if (repoLbl && typeof t === "function") repoLbl.textContent = t("aboutRepoLabel");
-    if (btnCopy && typeof t === "function") btnCopy.textContent = t("btnCopyRepo");
-  }
-
-  async function toggleUpdateCheck() {
-    const api = typeof apiReady === "function" ? await apiReady() : (window.pywebview && window.pywebview.api);
-    if (!api || !api.set_check_updates) return;
-    const next = !updateCheckEnabled;
-    try {
-      const res = await api.set_check_updates(next);
-      if (res && res.ok) updateCheckEnabled = res.checkUpdates !== false;
-    } catch (_) {}
-    await refreshUpdateCheckButton(api);
-    await fillAboutRepo(api);
-    await refreshAboutLocalPaths(api);
+    if (repoLbl) repoLbl.textContent = t("aboutRepoLabel");
+    if (btnCopy) btnCopy.textContent = t("btnCopyRepo");
   }
 
   async function runUpdateCheck(api) {
@@ -1004,22 +908,6 @@
       window.__pendingReleaseUrl = info.htmlUrl || (info.repo ? `https://github.com/${info.repo}/releases/latest` : "");
       showUpdateBanner(info);
     } catch (_) { /* offline / rate-limit — silent */ }
-  }
-
-  async function applyUpdateNow() {
-    const api = await apiReady();
-    if (!api || !api.apply_update) return;
-    if (el.btnUpdateNow) el.btnUpdateNow.disabled = true;
-    setStatus(t("updateApplying"));
-    try {
-      const res = await api.apply_update();
-      if (res && res.ok && res.applied) { setStatus(t("updateDone")); hideUpdateBanner(); return; }
-      setStatus((res && res.error) || t("updateFail"));
-    } catch (e) {
-      setStatus(String((e && e.message) || e) || t("updateFail"));
-    } finally {
-      if (el.btnUpdateNow) el.btnUpdateNow.disabled = false;
-    }
   }
 
   async function dismissUpdateLater() {
@@ -1080,7 +968,7 @@
     await refreshUpdateCheckButton(api);
     await fillAboutRepo(api);
     await refreshAboutLocalPaths(api);
-    await wireRuleshubAbout();
+    await wireAbout();
     if (el.aboutDialog && el.aboutDialog.showModal) el.aboutDialog.showModal();
   });
   document.getElementById("btnCopyRepo")?.addEventListener("click", (ev) => {
@@ -1090,7 +978,7 @@
   document.getElementById("aboutRepoUrl")?.addEventListener("focus", (ev) => {
     try { ev.target.select(); } catch (_) {}
   });
-  const btnRel = document.getElementById("btnOpenRelease") || el.btnUpdateNow;
+  const btnRel = document.getElementById("btnOpenRelease");
   if (btnRel) btnRel.addEventListener("click", openReleaseInBrowser);
   if (el.btnUpdateLater) el.btnUpdateLater.addEventListener("click", dismissUpdateLater);
 

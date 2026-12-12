@@ -10,10 +10,6 @@
 (function (global) {
   const DEFAULT_ACCENT = "#e03545";
   const DEFAULT_THEME = "dark";
-  const PRIVACY = {
-    fr: "Mr-Aurevo-X ne collecte aucune donnée. 100% local. Seul appel réseau optionnel : vérif. GitHub Releases (désactivable dans À propos).",
-    en: "Mr-Aurevo-X does not collect your data. 100% local. Only optional network call: GitHub Releases version check (disable in About).",
-  };
 
   function normalizeAccent(value) {
     const accent = String(value || "").trim();
@@ -69,10 +65,7 @@
       if (key && pack[key] != null) node.setAttribute("aria-label", pack[key]);
     });
     const privacy = document.getElementById("privacyNote") || document.querySelector(".privacy-note");
-    if (privacy) {
-      const custom = pack.privacy;
-      privacy.textContent = custom || PRIVACY[lang] || PRIVACY.fr;
-    }
+    if (privacy && pack.privacy) privacy.textContent = pack.privacy;
   }
 
   async function loadSuiteSettings(api) {
@@ -109,7 +102,6 @@
   }
 
   global.MrAurevoXSuite = {
-    PRIVACY,
     applyAccent,
     applyTheme,
     applyI18n,
