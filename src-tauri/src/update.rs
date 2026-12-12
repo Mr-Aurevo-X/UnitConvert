@@ -99,14 +99,10 @@ pub async fn check_for_update() -> Value {
         Ok(c) => c,
         Err(e) => return meta(json!({ "ok": false, "updateAvailable": false, "local": local, "remote": null, "error": e.to_string() })),
     };
-    let mut req = client
+    let req = client
         .get(&api)
         .header(reqwest::header::ACCEPT, "application/vnd.github+json")
         .header("X-GitHub-Api-Version", "2022-11-28");
-    let token = std::env::var("GITHUB_TOKEN").or_else(|_| std::env::var("GH_TOKEN")).unwrap_or_default();
-    if !token.trim().is_empty() {
-        req = req.bearer_auth(token.trim());
-    }
     let resp = match req.send().await {
         Ok(r) => r,
         Err(e) => return meta(json!({ "ok": false, "updateAvailable": false, "local": local, "remote": null, "error": e.to_string() })),
