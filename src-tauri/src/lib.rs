@@ -18,6 +18,12 @@ use tauri_runtime::ResizeDirection;
 
 pub(crate) const APP_NAME: &str = "UnitConvert";
 pub(crate) const RELEASE_REPO: &str = "Mr-Aurevo-X/UnitConvert";
+/// Sent with both outgoing requests (Frankfurter rates, GitHub version check); see PRIVACY.md.
+pub(crate) const USER_AGENT: &str = concat!(
+    "UnitConvert/",
+    env!("CARGO_PKG_VERSION"),
+    " (+https://github.com/Mr-Aurevo-X/UnitConvert)"
+);
 const DISCORD_URL: &str = "https://discord.com/users/406891052516114442";
 const CRYPTO_JSON: &str = include_str!("../crypto_donations.json");
 

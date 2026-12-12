@@ -15,7 +15,6 @@ use crate::settings;
 // api.frankfurter.app now answers with a 301 to this address: call it directly so the
 // request reaches a single host.
 const FRANKFURTER_URL: &str = "https://api.frankfurter.dev/v1/latest";
-const USER_AGENT: &str = "UnitConvert/1.1 (+https://github.com/Mr-Aurevo-X/UnitConvert)";
 const CACHE_NAME: &str = "deviseconvert-rates.json";
 const MAX_BODY: usize = 256_000;
 
@@ -173,7 +172,7 @@ pub fn state_payload(data: &CurrencyData) -> Value {
 /// Fetch latest EUR-based rates from Frankfurter (ECB).
 pub async fn fetch_rates() -> Result<CurrencyData, String> {
     let client = reqwest::Client::builder()
-        .user_agent(USER_AGENT)
+        .user_agent(crate::USER_AGENT)
         .timeout(Duration::from_secs(12))
         .build()
         .map_err(|e| e.to_string())?;

@@ -116,9 +116,7 @@ pub async fn check_for_update() -> Value {
 
     let api = format!("https://api.github.com/repos/{RELEASE_REPO}/releases/latest");
     let client = match reqwest::Client::builder()
-        .user_agent(format!(
-            "{APP_NAME}-Updater/1.0 (+https://github.com/{RELEASE_REPO})"
-        ))
+        .user_agent(crate::USER_AGENT)
         .timeout(Duration::from_secs(45))
         .build()
     {
