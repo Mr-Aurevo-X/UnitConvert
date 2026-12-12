@@ -289,6 +289,11 @@ fn window_start_drag(window: WebviewWindow) -> Value {
 
 #[tauri::command]
 fn window_start_resize(window: Window, edge: Option<String>) -> Value {
+    // A maximised window has no border to drag: an edge resize would un-maximise it
+    // under the cursor.
+    if window.is_maximized().unwrap_or(false) {
+        return json!({ "ok": false, "error": "maximized" });
+    }
     let dir = match edge.as_deref().unwrap_or("right") {
         "top" => ResizeDirection::North,
         "bottom" => ResizeDirection::South,
