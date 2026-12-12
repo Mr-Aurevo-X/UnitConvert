@@ -9,6 +9,9 @@ use std::path::PathBuf;
 
 use serde_json::{Map, Value};
 
+/// Where this build comes from: shown as the tooltip of the About version line.
+pub const BUILD_ORIGIN: &str = "mr-aurevo-x/unitconvert";
+
 const DEFAULT_ACCENT: &str = "#3ec7ff";
 const ENV_ACCENT: &str = "MRAUREVOX_ACCENT";
 const ENV_LANG: &str = "MRAUREVOX_LANG";

@@ -768,14 +768,16 @@
     const el = document.getElementById("aboutVersion");
     if (!el) return;
     let ver = "?";
+    let origin = "";
     try {
       if (api && api.get_version) {
         const r = await api.get_version();
         if (r && r.version) ver = r.version;
+        if (r && r.origin) origin = r.origin;
       }
     } catch (_) {}
-    const tpl = t("aboutVersion");
-    el.textContent = tpl.replace("{ver}", ver);
+    el.textContent = t("aboutVersion").replace("{ver}", ver);
+    el.title = origin ? `Build: ${origin}` : "";
   }
 
   async function refreshGithubUpdateToggle(api) {

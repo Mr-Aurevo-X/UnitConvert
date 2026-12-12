@@ -79,7 +79,12 @@ fn set_update_check_pref(enabled: Option<bool>) -> Value {
 
 #[tauri::command]
 fn get_version() -> Value {
-    json!({ "ok": true, "version": update::local_version(), "repo": RELEASE_REPO })
+    json!({
+        "ok": true,
+        "version": update::local_version(),
+        "repo": RELEASE_REPO,
+        "origin": settings::BUILD_ORIGIN,
+    })
 }
 
 #[tauri::command]
