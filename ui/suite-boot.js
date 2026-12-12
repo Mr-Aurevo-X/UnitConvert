@@ -5,7 +5,7 @@
  */
 /**
  * Suite boot: accent + language + theme (dark|light).
- * Expects pywebview api.get_suite_settings() -> { ok, accent, language, theme }
+ * Reads get_suite_settings() from tauri-bridge.js -> { ok, accent, language, theme }
  */
 (function (global) {
   const DEFAULT_ACCENT = "#e03545";

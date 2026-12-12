@@ -3,7 +3,7 @@
 :: Author: Mr-Aurevo-X
 
 @echo off
-REM (c) 2026 Mr-Aurevo-X - UnitConvert - Tauri v2
+REM UnitConvert (Tauri v2)
 REM Dev launcher: release exe if already built, otherwise `tauri dev` (hot reload of ui\).
 cd /d "%~dp0"
 if exist "%~dp0src-tauri\target\release\unitconvert.exe" (

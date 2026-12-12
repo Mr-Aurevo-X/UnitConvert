@@ -8,7 +8,6 @@
  */
 (() => {
   "use strict";
-  // © 2026 Mr-Aurevo-X · UnitConvert · free · updates not guaranteed
 
   const SUITE_I18N = {
     fr: {
