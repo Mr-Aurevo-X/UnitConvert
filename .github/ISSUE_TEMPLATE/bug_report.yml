@@ -23,7 +23,6 @@ body:
       label: Build
       options:
         - Installer (UnitConvert_<version>_x64-setup.exe)
-        - Portable (UnitConvert.exe)
         - Built from source
     validations:
       required: true

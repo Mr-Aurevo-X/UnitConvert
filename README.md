@@ -21,7 +21,8 @@ A unit and currency converter for Windows: units convert on your PC, currencies 
 Get the latest version from [Releases](https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest):
 
 - **`UnitConvert_<version>_x64-setup.exe`**: the installer. It installs for the current user, without administrator rights, and adds a Start menu shortcut. Uninstall it from Windows Settings › Apps. To update, run the newer installer: your preferences are kept.
-- **`UnitConvert.exe`**: the same app as a single portable file, with no install.
+
+Release 2.2.0 also carries `UnitConvert_2.2.0_x64-setup.zip`, which holds only the same installer. It is there so that versions 2.0.2 and earlier can see the new version (see [RELEASES.md](RELEASES.md)); it will be gone from the next release.
 
 Check the download against the SHA-256 published with the release:
 
@@ -71,7 +72,7 @@ Installer (NSIS):
 .\Build.cmd
 ```
 
-`Build.cmd` runs the tests, then `npx tauri build --bundles nsis`. The installer lands in `src-tauri\target\release\bundle\nsis\`, and `src-tauri\target\release\unitconvert.exe` is the portable build (published as `UnitConvert.exe`). `Lancer.cmd` starts the local release build if present, otherwise dev mode.
+`Build.cmd` runs the tests, then `npx tauri build --bundles nsis`. The installer lands in `src-tauri\target\release\bundle\nsis\`, and the app itself is `src-tauri\target\release\unitconvert.exe`. `Lancer.cmd` starts the local release build if present, otherwise dev mode.
 
 `npm test` checks that `ui/units.js` gives exactly the same results as the former Python version (`tests/fixtures/python-units.json`) and that French and English have the same translation keys. `ui/tauri-bridge.js` exposes the Rust commands to the interface; see [docs/MIGRATION-TAURI.md](docs/MIGRATION-TAURI.md). `ui/vendor/pc-command-kit/` is a copy of the Mr-Aurevo-X UI kit; `ui/legal/` holds the legal texts shown in **About**. More: [RELEASES.md](RELEASES.md), [ISOLATION.md](ISOLATION.md).
 

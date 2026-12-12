@@ -50,7 +50,7 @@ UnitConvert keeps no history of your conversions. **About** lists the paths abov
 
 ## 3. How to erase everything
 
-1. Uninstall UnitConvert from Windows Settings › Apps (or delete the portable `UnitConvert.exe`).
+1. Uninstall UnitConvert from Windows Settings › Apps.
 2. Delete `%LOCALAPPDATA%\be.mraurevo.unitconvert\`,
    `%LOCALAPPDATA%\Mr-Aurevo-X\unitconvert-settings.json` and
    `%LOCALAPPDATA%\Mr-Aurevo-X\deviseconvert-rates.json`.
