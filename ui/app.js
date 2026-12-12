@@ -14,7 +14,7 @@
     fr: {
       tagline: "Unités · 100% local",
       taglineCurrency: "Devises · taux BCE",
-      copyright: "Copyright © 2026 Mr-Aurevo-X — tous droits réservés",
+      copyright: "Copyright (C) 2026 Mr-Aurevo-X — logiciel libre, GPL-3.0-or-later",
       title: "UnitConvert",
       subtitle: "Conversion live · facteurs locaux",
       subtitleCurrency: "Conversion de devises · taux BCE",
@@ -41,9 +41,9 @@
       aboutBody:
         "Convertisseur d'unités et de devises Mr-Aurevo-X. Unités 100% locales ; devises via Frankfurter (BCE), cache hors ligne. Gratuit, sans compte ni clé API. Mise à jour non garantie.",
       aboutRights:
-        "Redistribution, reverse engineering ou suppression du copyright interdits sans accord écrit.",
+        "Logiciel libre : vous pouvez l’utiliser, l’étudier, le modifier et le redistribuer selon la licence GPL-3.0-or-later. Fourni en l’état, sans aucune garantie.",
       btnAbout: "À propos",
-      aboutRepoLabel: "Repo GitHub (releases)",
+      aboutRepoLabel: "Code source et versions (GitHub)",
       btnCopyRepo: "Copier",
       aboutCopied: "Lien copié.",
 
@@ -106,7 +106,7 @@
     en: {
       tagline: "Units · 100% local",
       taglineCurrency: "Currencies · ECB rates",
-      copyright: "Copyright © 2026 Mr-Aurevo-X — all rights reserved",
+      copyright: "Copyright (C) 2026 Mr-Aurevo-X — free software, GPL-3.0-or-later",
       title: "UnitConvert",
       subtitle: "Live conversion · local factors",
       subtitleCurrency: "Currency conversion · ECB rates",
@@ -133,9 +133,9 @@
       aboutBody:
         "Mr-Aurevo-X unit and currency converter. Units 100% local; currencies via Frankfurter (ECB), offline cache. Free, no account or API key. Updates not guaranteed.",
       aboutRights:
-        "Redistribution, reverse engineering, or stripping copyright is forbidden without written consent.",
+        "Free software: you may use, study, change and share it under GPL-3.0-or-later. Provided as is, without warranty of any kind.",
       btnAbout: "About",
-      aboutRepoLabel: "GitHub repo (releases)",
+      aboutRepoLabel: "Source code and releases (GitHub)",
       btnCopyRepo: "Copy",
       aboutCopied: "Link copied.",
 
