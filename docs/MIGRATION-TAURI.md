@@ -27,7 +27,7 @@ Pas de bundler : `frontendDist = "../ui"`, aucun `npm run build`.
 | snapshot de secours (2025-06-02) | taux embarqués si ni réseau ni cache | **Rust** (mêmes valeurs) |
 | `get_suite_settings`, `get_suite_accent`, `get_suite_language`, `get_suite_theme` | env `MRAUREVOX_ACCENT` / `MRAUREVOX_LANG`, puis `user-settings.json` partagé | **Rust** |
 | `set_suite_language` | fusion dans `user-settings.json` | **Rust** |
-| `get_update_prefs`, `set_update_check_pref`, `set_check_updates` | `checkGithubUpdates` dans `user-settings.json` (+ migration legacy `checkUpdates`) | **Rust** |
+| `get_update_prefs`, `set_update_check_pref` | `checkGithubUpdates` dans `user-settings.json` (+ migration legacy `checkUpdates`) | **Rust** |
 | `get_version` | version locale | **Rust** (version du binaire = `VERSION`) |
 | `check_for_update` | GitHub Releases API (lecture seule) | **Rust** (`reqwest`) ; asset attendu : `*-setup.exe` (ou `.exe` / `.zip`) |
 | `dismiss_update` | `skipVersion` dans `unitconvert-settings.json` | **Rust** |
@@ -36,7 +36,7 @@ Pas de bundler : `frontendDist = "../ui"`, aucun `npm run build`.
 | `list_crypto_donations`, `copy_crypto_address` | adresses de dons (`crypto_donations.json`) | **Rust** (JSON embarqué au build) + copie presse-papiers côté JS |
 | `copy_text` | presse-papiers | **JS** (`navigator.clipboard`, repli `execCommand`) |
 | `get_about_local_paths` | chemins à nettoyer (exe, prefs, cache taux) | **Rust** (+ dossier WebView2 de Tauri) |
-| `apply_update`, `set_auto_update` | mise à jour in-app (remplacement de l'exe) | **Retiré** : l'UI n'a plus de bouton « mettre à jour maintenant », seulement « Ouvrir sur GitHub ». Avec NSIS on réinstalle par le setup. Le pont renvoie `{ok:false}` |
+| `apply_update`, `set_auto_update` | mise à jour in-app (remplacement de l'exe) | **Retiré** : l'UI n'a plus de bouton « mettre à jour maintenant », seulement « Ouvrir sur GitHub ». Avec NSIS on réinstalle par le setup. Ces méthodes ont été retirées du pont en 2.2.0 |
 | fenêtre sans cadre : `window_minimize`, `window_toggle_maximize`, `window_close`, `window_start_drag`, `window_start_resize`, `get_window_bounds`, `set_window_bounds` | barre de titre maison + redimensionnement par les bords | **Rust** (`decorations:false`, `start_dragging`, `start_resize_dragging` natif). `get_window_bounds` renvoie `ok:false` pour que `hub-chrome.js` passe au redimensionnement natif (pas de calcul pixels CSS/physiques) |
 
 ## Sécurité / CSP

@@ -1,69 +1,104 @@
 # UnitConvert
 
-[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
+A unit and currency converter for Windows: units convert on your PC, currencies use the European Central Bank's daily reference rates.
 
-**[Download the installer (latest release)](https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest)** · **[All releases](https://github.com/Mr-Aurevo-X/UnitConvert/releases)**
-
-Unit and currency converter for Windows. Unit conversions run 100% locally; currency rates come from the Frankfurter API (ECB reference rates) with an offline cache. UnitConvert replaces the former DeviseConvert app.
+[![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/UnitConvert?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
+![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-informational?style=flat-square)
 
 ![UnitConvert](docs/screenshots/ui.png)
 
+## Features
+
+- **Units**: length, mass, temperature, area, volume, data (bit, B, KB, MB, GB, TB, KiB, MiB, GiB), speed and time. The factors are built in: converting units never uses the network.
+- **Currencies**: about thirty currencies (EUR, USD, GBP, CHF, JPY, CNY…) with the ECB euro reference rates, fetched through the free [Frankfurter](https://frankfurter.dev) API. The last rates are cached for offline use, and a bundled snapshot works before the first download.
+- Live conversion, swap, copy the result or "X = Y", and a table of common conversions for units.
+- French and English interface, chosen in the app.
+- No account, no API key, no telemetry.
+
 ## Download
 
-- **Installer:** `UnitConvert_<version>_x64-setup.exe` on the [latest release](https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest). Downloads are under **Releases**, not under "Tags".
-- Per-user install (no admin rights), Start menu and desktop shortcuts, uninstall from Windows Settings › Apps.
-- The app uses Microsoft Edge WebView2, already present on Windows 10 and 11. The installer fetches it if it is missing.
+Get the latest version from [Releases](https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest):
 
-Windows may flag the app as potentially unsafe: the binaries are not Authenticode-signed (no paid publisher certificate). That is a SmartScreen reputation warning, not an antivirus verdict.
+- **`UnitConvert_<version>_x64-setup.exe`**: the installer. It installs for the current user, without administrator rights, and adds a Start menu shortcut. Uninstall it from Windows Settings › Apps. To update, run the newer installer: your preferences are kept.
+- **`UnitConvert.exe`**: the same app as a single portable file, with no install.
 
-## Features (v2.1)
-
-- **Units:** length, mass, temperature, area, volume, data (bit, B, KB, MB, GB, TB, plus KiB, MiB, GiB), speed, time.
-- **Currencies:** EUR, USD, GBP, CHF, JPY, CNY and more, with ECB reference rates from Frankfurter. Rates are cached locally for offline use.
-- **Units** and **Currencies** tabs, live conversion, swap, copy, and a table of common conversions for units.
-- Unit factors are built in: no network is used to convert units.
-- French and English interface, Void Glow theme, frameless window.
-
-## Privacy and network
-
-- No account, no cloud, no telemetry.
-- Optional network calls, made by the app binary and never by the page: Frankfurter currency rates, and a check of GitHub Releases for a newer version. The update check can be turned off in **About**.
-- Updates are not guaranteed. The update banner only opens the release page; the app never replaces itself.
-
-## Build from source (Tauri v2)
-
-Requirements: Rust (stable), Node.js, WebView2.
-
-| File | Use |
-|:--|:--|
-| `Build.cmd` | Syncs the UI kit, runs `npm install` if needed and the unit parity tests, then `tauri build --bundles nsis`. The installer lands in `src-tauri\target\release\bundle\nsis\`. |
-| `Lancer.cmd` | Runs `src-tauri\target\release\unitconvert.exe` if it exists, otherwise `tauri dev`. |
-| `npm test` | Checks that `ui/units.js` gives exactly the same results as the former Python host (`tests/fixtures/python-units.json`). |
+Check the download against the SHA-256 published with the release:
 
 ```powershell
-npm install
-npm run desktop     # dev (tauri dev)
-.\Build.cmd         # NSIS installer
+Get-FileHash .\UnitConvert_2.2.0_x64-setup.exe -Algorithm SHA256
 ```
 
-To publish an update: bump `VERSION`, `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json` to the same number, run `Build.cmd`, then create a GitHub Release with the `*-setup.exe` asset.
+```bash
+sha256sum UnitConvert_2.2.0_x64-setup.exe
+```
 
-Architecture: Tauri serves the UI in `ui/` as is. `ui/tauri-bridge.js` rebuilds the former `pywebview.api` on top of the Rust commands in `src-tauri/src`. See [`docs/MIGRATION-TAURI.md`](docs/MIGRATION-TAURI.md) for the function-by-function mapping. The former Python host is kept for reference in `_legacy-python/`.
+The binaries are not Authenticode-signed, so Windows SmartScreen may warn about an unknown publisher: choose "More info" › "Run anyway", or build UnitConvert from source. UnitConvert needs the Microsoft Edge WebView2 runtime, which Windows 10 and 11 normally include; the installer fetches it if it is missing.
 
-The window chrome comes from the shared PC Command UI kit in `ui/vendor/pc-command-kit`. Do not edit it by hand: it is synced from the kit's source.
+Requirements: Windows 10 or 11, 64-bit.
 
-## Stack
+## Privacy
 
-Tauri v2 (Rust + WebView2) · NSIS installer · HTML/JS · PC Command UI kit
+- No telemetry, no account, no analytics. The amounts and units you type never leave your PC.
+- UnitConvert makes two kinds of network requests, both from the app itself and never from the page:
+  - **exchange rates**: the first time you open the **Currencies** tab, and each time you click **Refresh**, it reads `https://api.frankfurter.dev/v1/latest`;
+  - **version check** (optional): about one second after start-up it reads the latest release from `api.github.com`. Turn it off in **About**.
+- When a newer version exists, a banner offers to open its release page. The app never downloads or installs anything by itself.
+- Everything stays on this PC: your language and update-check choice in `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` (shared with other Mr-Aurevo-X apps), a skipped version in `%LOCALAPPDATA%\Mr-Aurevo-X\unitconvert-settings.json`, the rates cache in `%LOCALAPPDATA%\Mr-Aurevo-X\deviseconvert-rates.json`, the WebView2 cache in `%LOCALAPPDATA%\be.mraurevo.unitconvert\`. **About** lists these paths.
 
-## Support
+Details: [PRIVACY.md](PRIVACY.md).
 
-Optional tips, the app stays free:
+### Exchange rate source
 
-[![Crypto](https://img.shields.io/badge/Crypto-tips-f7931a?style=for-the-badge&logo=bitcoin&logoColor=050807&labelColor=050807)](https://github.com/Mr-Aurevo-X#user-content-support) · [Discord](https://discord.com/users/406891052516114442)
+Source: European Central Bank (ECB), euro foreign exchange reference rates, obtained through the Frankfurter API. The ECB publishes these rates for information only; they are not a quote and the app is not financial advice. UnitConvert is not affiliated with or endorsed by the ECB or Frankfurter.
+
+## Build from source
+
+UnitConvert is a [Tauri 2](https://tauri.app) app: a Rust backend in `src-tauri/` and an HTML/JS interface in `ui/`. You need Node.js, stable Rust (MSVC toolchain) and the WebView2 runtime.
+
+```powershell
+npm ci
+npm test
+cd src-tauri
+cargo test
+cd ..
+npm run desktop
+```
+
+Installer (NSIS):
+
+```powershell
+.\Build.cmd
+```
+
+`Build.cmd` runs the tests, then `npx tauri build --bundles nsis`. The installer lands in `src-tauri\target\release\bundle\nsis\`, and `src-tauri\target\release\unitconvert.exe` is the portable build (published as `UnitConvert.exe`). `Lancer.cmd` starts the local release build if present, otherwise dev mode.
+
+`npm test` checks that `ui/units.js` gives exactly the same results as the former Python version (`tests/fixtures/python-units.json`) and that French and English have the same translation keys. `ui/tauri-bridge.js` exposes the Rust commands to the interface; see [docs/MIGRATION-TAURI.md](docs/MIGRATION-TAURI.md). `ui/vendor/pc-command-kit/` is a copy of the Mr-Aurevo-X UI kit; `ui/legal/` holds the legal texts shown in **About**. More: [RELEASES.md](RELEASES.md), [ISOLATION.md](ISOLATION.md).
+
+### Legacy Python version
+
+Versions up to 2.0.2 were built with Python, pywebview and PyInstaller. That code is kept for reference in `_legacy-python/`: the current build and installer do not use it. `tests/gen-python-fixture.py` uses it to regenerate the unit test reference.
+
+## Support the project
+
+If UnitConvert is useful to you, you can support the author: https://github.com/Mr-Aurevo-X#user-content-support. Donations are voluntary, not a license fee, and buy no support, update or right; see [TERMS.md](TERMS.md).
+
+## Security
+
+Please report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+Issues are welcome (bugs, ideas); pull requests are not accepted. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-UnitConvert is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). See also [NOTICE](NOTICE) and [TRADEMARK.md](TRADEMARK.md).
+UnitConvert is free software under the GNU General Public License, version 3 or later: GPL-3.0-or-later, see [LICENSE](LICENSE) (unofficial French summary: [LICENSE.fr.md](LICENSE.fr.md)). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); name and logo in [TRADEMARK.md](TRADEMARK.md).
 
-Copyright (c) 2026 Mr-Aurevo-X.
+Versions 2.1.1 and earlier were released under the PolyForm Noncommercial License 1.0.0 and stay under that licence.
+
+UnitConvert is provided as is, without warranty of any kind.
+
+---
+
+https://mr-aurevo-x.github.io
