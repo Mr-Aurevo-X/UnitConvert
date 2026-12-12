@@ -80,6 +80,9 @@
 
   const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
 
+  // Temperatures are offsets, not ratios, so they never go through a factor table:
+  // every reading takes a short walk through Celsius and back, which keeps
+  // -40 °C equal to -40 °F to the last bit.
   function tempToCelsius(value, unit) {
     if (unit === "C") return value;
     if (unit === "F") return (value - 32.0) * 5.0 / 9.0;
