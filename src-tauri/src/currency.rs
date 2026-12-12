@@ -21,26 +21,70 @@ const MAX_BODY: usize = 256_000;
 
 /// Display order + names (same order as the former `CURRENCY_NAMES`).
 pub const CURRENCIES: [(&str, &str); 31] = [
-    ("EUR", "Euro"), ("USD", "US Dollar"), ("GBP", "British Pound"),
-    ("CHF", "Swiss Franc"), ("CAD", "Canadian Dollar"), ("AUD", "Australian Dollar"),
-    ("JPY", "Japanese Yen"), ("CNY", "Chinese Yuan"), ("SEK", "Swedish Krona"),
-    ("NOK", "Norwegian Krone"), ("DKK", "Danish Krone"), ("PLN", "Polish Zloty"),
-    ("CZK", "Czech Koruna"), ("HUF", "Hungarian Forint"), ("RON", "Romanian Leu"),
-    ("BGN", "Bulgarian Lev"), ("TRY", "Turkish Lira"), ("ISK", "Icelandic Krona"),
-    ("ILS", "Israeli Shekel"), ("INR", "Indian Rupee"), ("KRW", "South Korean Won"),
-    ("SGD", "Singapore Dollar"), ("HKD", "Hong Kong Dollar"), ("NZD", "New Zealand Dollar"),
-    ("MXN", "Mexican Peso"), ("BRL", "Brazilian Real"), ("ZAR", "South African Rand"),
-    ("MYR", "Malaysian Ringgit"), ("THB", "Thai Baht"), ("IDR", "Indonesian Rupiah"),
+    ("EUR", "Euro"),
+    ("USD", "US Dollar"),
+    ("GBP", "British Pound"),
+    ("CHF", "Swiss Franc"),
+    ("CAD", "Canadian Dollar"),
+    ("AUD", "Australian Dollar"),
+    ("JPY", "Japanese Yen"),
+    ("CNY", "Chinese Yuan"),
+    ("SEK", "Swedish Krona"),
+    ("NOK", "Norwegian Krone"),
+    ("DKK", "Danish Krone"),
+    ("PLN", "Polish Zloty"),
+    ("CZK", "Czech Koruna"),
+    ("HUF", "Hungarian Forint"),
+    ("RON", "Romanian Leu"),
+    ("BGN", "Bulgarian Lev"),
+    ("TRY", "Turkish Lira"),
+    ("ISK", "Icelandic Krona"),
+    ("ILS", "Israeli Shekel"),
+    ("INR", "Indian Rupee"),
+    ("KRW", "South Korean Won"),
+    ("SGD", "Singapore Dollar"),
+    ("HKD", "Hong Kong Dollar"),
+    ("NZD", "New Zealand Dollar"),
+    ("MXN", "Mexican Peso"),
+    ("BRL", "Brazilian Real"),
+    ("ZAR", "South African Rand"),
+    ("MYR", "Malaysian Ringgit"),
+    ("THB", "Thai Baht"),
+    ("IDR", "Indonesian Rupiah"),
     ("PHP", "Philippine Peso"),
 ];
 
 const SNAPSHOT: [(&str, f64); 31] = [
-    ("EUR", 1.0), ("USD", 1.135), ("GBP", 0.842), ("CHF", 0.936), ("CAD", 1.556),
-    ("AUD", 1.758), ("JPY", 163.2), ("CNY", 8.18), ("SEK", 10.92), ("NOK", 11.55),
-    ("DKK", 7.46), ("PLN", 4.26), ("CZK", 24.85), ("HUF", 402.5), ("RON", 4.977),
-    ("BGN", 1.9558), ("TRY", 44.3), ("ISK", 145.6), ("ILS", 4.05), ("INR", 97.1),
-    ("KRW", 1562.0), ("SGD", 1.463), ("HKD", 8.9), ("NZD", 1.905), ("MXN", 22.0),
-    ("BRL", 6.42), ("ZAR", 20.3), ("MYR", 4.81), ("THB", 37.2), ("IDR", 18450.0),
+    ("EUR", 1.0),
+    ("USD", 1.135),
+    ("GBP", 0.842),
+    ("CHF", 0.936),
+    ("CAD", 1.556),
+    ("AUD", 1.758),
+    ("JPY", 163.2),
+    ("CNY", 8.18),
+    ("SEK", 10.92),
+    ("NOK", 11.55),
+    ("DKK", 7.46),
+    ("PLN", 4.26),
+    ("CZK", 24.85),
+    ("HUF", 402.5),
+    ("RON", 4.977),
+    ("BGN", 1.9558),
+    ("TRY", 44.3),
+    ("ISK", 145.6),
+    ("ILS", 4.05),
+    ("INR", 97.1),
+    ("KRW", 1562.0),
+    ("SGD", 1.463),
+    ("HKD", 8.9),
+    ("NZD", 1.905),
+    ("MXN", 22.0),
+    ("BRL", 6.42),
+    ("ZAR", 20.3),
+    ("MYR", 4.81),
+    ("THB", 37.2),
+    ("IDR", 18450.0),
     ("PHP", 63.3),
 ];
 
@@ -57,8 +101,16 @@ pub fn cache_path() -> PathBuf {
 }
 
 fn snapshot() -> CurrencyData {
-    let rates = SNAPSHOT.iter().map(|(c, r)| (c.to_string(), json!(r))).collect();
-    CurrencyData { base: "EUR".into(), date: json!("2025-06-02"), source: "snapshot".into(), rates }
+    let rates = SNAPSHOT
+        .iter()
+        .map(|(c, r)| (c.to_string(), json!(r)))
+        .collect();
+    CurrencyData {
+        base: "EUR".into(),
+        date: json!("2025-06-02"),
+        source: "snapshot".into(),
+        rates,
+    }
 }
 
 fn load_cache() -> Option<CurrencyData> {
@@ -68,7 +120,11 @@ fn load_cache() -> Option<CurrencyData> {
     }
     let obj = settings::read_json_object(&path);
     let rates = obj.get("rates")?.as_object()?.clone();
-    let base = obj.get("base").and_then(Value::as_str).unwrap_or("EUR").to_string();
+    let base = obj
+        .get("base")
+        .and_then(Value::as_str)
+        .unwrap_or("EUR")
+        .to_string();
     Some(CurrencyData {
         base,
         date: obj.get("date").cloned().unwrap_or(Value::Null),
@@ -135,8 +191,17 @@ pub async fn fetch_rates() -> Result<CurrencyData, String> {
         return Err("response too large".into());
     }
     let data: Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
-    let base = data.get("base").and_then(Value::as_str).filter(|s| !s.is_empty()).unwrap_or("EUR").to_string();
-    let mut raw: Map<String, Value> = data.get("rates").and_then(Value::as_object).cloned().unwrap_or_default();
+    let base = data
+        .get("base")
+        .and_then(Value::as_str)
+        .filter(|s| !s.is_empty())
+        .unwrap_or("EUR")
+        .to_string();
+    let mut raw: Map<String, Value> = data
+        .get("rates")
+        .and_then(Value::as_object)
+        .cloned()
+        .unwrap_or_default();
     raw.insert(base.clone(), json!(1.0));
     let mut rates = Map::new();
     for (code, _) in CURRENCIES.iter() {
@@ -150,7 +215,12 @@ pub async fn fetch_rates() -> Result<CurrencyData, String> {
         Some(Value::String(s)) => json!(s),
         _ => json!(""),
     };
-    Ok(CurrencyData { base, date, source: "live".into(), rates })
+    Ok(CurrencyData {
+        base,
+        date,
+        source: "live".into(),
+        rates,
+    })
 }
 
 /// RFC 3339 UTC timestamp without extra crates (matches Python's isoformat shape).

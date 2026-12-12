@@ -37,7 +37,11 @@ fn get_suite_settings() -> Value {
 
 #[tauri::command]
 fn set_suite_language(lang: Option<String>) -> Value {
-    let key = if lang.unwrap_or_default().trim().eq_ignore_ascii_case("en") { "en" } else { "fr" };
+    let key = if lang.unwrap_or_default().trim().eq_ignore_ascii_case("en") {
+        "en"
+    } else {
+        "fr"
+    };
     settings::write_user_settings_merge(json!({ "language": key }));
     json!({ "ok": true, "language": key })
 }
@@ -99,13 +103,21 @@ fn open_external(url: &str) -> Value {
 #[tauri::command]
 fn open_release_page(url: Option<String>) -> Value {
     let raw = url.unwrap_or_default().trim().to_string();
-    let raw = if raw.is_empty() { format!("https://github.com/{RELEASE_REPO}/releases/latest") } else { raw };
+    let raw = if raw.is_empty() {
+        format!("https://github.com/{RELEASE_REPO}/releases/latest")
+    } else {
+        raw
+    };
     let Ok(parsed) = url::Url::parse(&raw) else {
         return json!({ "ok": false, "error": "release URL rejected" });
     };
     let host = parsed.host_str().unwrap_or("").to_ascii_lowercase();
     let path = parsed.path().to_ascii_lowercase();
-    let org = path.split('/').find(|p| !p.is_empty()).unwrap_or("").to_string();
+    let org = path
+        .split('/')
+        .find(|p| !p.is_empty())
+        .unwrap_or("")
+        .to_string();
     if parsed.scheme() != "https"
         || !(host == "github.com" || host == "www.github.com")
         || org != "mr-aurevo-x"
@@ -135,7 +147,13 @@ fn list_crypto_donations() -> Value {
     let mut out = Vec::new();
     if let Some(rows) = data.get("assets").and_then(Value::as_array) {
         for row in rows {
-            let s = |k: &str| row.get(k).and_then(Value::as_str).unwrap_or("").trim().to_string();
+            let s = |k: &str| {
+                row.get(k)
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
+                    .trim()
+                    .to_string()
+            };
             let id = s("id").to_ascii_lowercase();
             let address = s("address");
             if id.is_empty() || address.is_empty() {
@@ -160,7 +178,10 @@ fn list_crypto_donations() -> Value {
 #[tauri::command]
 fn get_about_local_paths(app: tauri::AppHandle) -> Value {
     let mut paths = Vec::new();
-    if let Some(dir) = std::env::current_exe().ok().and_then(|p| p.parent().map(|d| d.to_path_buf())) {
+    if let Some(dir) = std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(|d| d.to_path_buf()))
+    {
         paths.push(json!({
             "id": "app",
             "label": "Install (dossier de l’exe)",
@@ -248,7 +269,11 @@ fn window_minimize(window: WebviewWindow) -> Value {
 #[tauri::command]
 fn window_toggle_maximize(window: WebviewWindow) -> Value {
     let maximized = window.is_maximized().unwrap_or(false);
-    let res = if maximized { window.unmaximize() } else { window.maximize() };
+    let res = if maximized {
+        window.unmaximize()
+    } else {
+        window.maximize()
+    };
     json!({ "ok": res.is_ok(), "maximized": !maximized })
 }
 
