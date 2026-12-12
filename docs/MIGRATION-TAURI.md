@@ -48,4 +48,4 @@ Domaines contactés par le binaire : `api.frankfurter.dev` (appelé directement 
 ## Hors périmètre
 
 Linux / Android. Mise à jour automatique in-app (plugin updater Tauri) : non ajoutée.
-L'ancien code Python est conservé dans `_legacy-python/`.
+L'ancien code Python a été retiré du dépôt ; il reste dans l'historique Git et dans les versions jusqu'à v2.0.2.

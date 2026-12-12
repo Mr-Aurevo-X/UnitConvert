@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Mr-Aurevo-X
 // Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
 
-//! UnitConvert host (Tauri v2). Replaces the former pywebview host (`_legacy-python/host`).
+//! UnitConvert host (Tauri v2). Replaces the former Python/pywebview host.
 //! Unit conversion runs in the webview (`ui/units.js`); this side owns the network
 //! (Frankfurter rates, GitHub release check), the rates cache and the shared settings.
 

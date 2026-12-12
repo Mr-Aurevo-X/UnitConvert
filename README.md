@@ -77,7 +77,7 @@ Installer (NSIS):
 
 ### Legacy Python version
 
-Versions up to 2.0.2 were built with Python, pywebview and PyInstaller. That code is kept for reference in `_legacy-python/`: the current build and installer do not use it. `tests/gen-python-fixture.py` uses it to regenerate the unit test reference.
+Versions up to 2.0.2 were built with Python, pywebview and PyInstaller. That code is no longer in the repository; it stays in the Git history and in the releases up to v2.0.2. `tests/fixtures/python-units.json` keeps the results it produced, as the reference for the unit tests.
 
 ## Support the project
 
