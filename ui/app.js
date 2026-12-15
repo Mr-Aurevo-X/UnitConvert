@@ -162,7 +162,7 @@
       supportCrypto: "Crypto tips",
       badgeLocal: "LOCAL",
       aboutRepoAria: "GitHub repository",
-      btnCopyRepoTitle: "Copy the URL",
+      btnCopyRepoTitle: "Copy URL",
       aboutPathsAria: "Local paths",
       aboutLegalAria: "Legal documents",
       legalLoadError: "Could not load {file}",
