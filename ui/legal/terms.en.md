@@ -25,4 +25,4 @@ Donations are voluntary. They are not a license fee: a donation buys no support,
 Issues are welcome (bugs, ideas). Pull requests are not accepted. Security problems: private reporting, see SECURITY.md.
 
 6. Governing law
-French law, subject to the mandatory consumer protection rules of your country.
+Belgian law, subject to the mandatory consumer protection rules of your country.
