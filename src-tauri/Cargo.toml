@@ -1,6 +1,6 @@
 [package]
 name = "unitconvert"
-version = "2.2.1"
+version = "2.2.2"
 description = "UnitConvert, unit and currency converter"
 authors = ["Mr-Aurevo-X"]
 license = "GPL-3.0-or-later"
