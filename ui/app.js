@@ -216,6 +216,9 @@
 
   let suiteLang = "fr";
   const t = (key) => (SUITE_I18N[suiteLang] && SUITE_I18N[suiteLang][key]) || SUITE_I18N.fr[key] || key;
+  const esc = (s) => String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
   const state = {
     topMode: "units",
@@ -472,7 +475,7 @@
       const cell = document.createElement("div");
       cell.className = "common-cell" + (u === state.toUnit ? " active" : "");
       cell.innerHTML =
-        `<span class="common-unit">${u}</span><span class="common-val">${formatNum(out)}</span>`;
+        `<span class="common-unit">${esc(u)}</span><span class="common-val">${formatNum(out)}</span>`;
       cell.title = `${formatNum(value)} ${state.fromUnit} = ${formatNum(out)} ${u}`;
       cell.addEventListener("click", () => {
         state.toUnit = u;
