@@ -85,6 +85,7 @@
       btnCopyPair: "Copier « X = Y »",
       btnRefresh: "Actualiser",
       refreshing: "Actualisation…",
+      refreshFailed: "Actualisation impossible — taux hors ligne du {date}",
       commonTitle: "Conversions courantes",
       copied: "Copié",
       copyFail: "Copie impossible",
@@ -180,6 +181,7 @@
       btnCopyPair: "Copy “X = Y”",
       btnRefresh: "Refresh",
       refreshing: "Refreshing…",
+      refreshFailed: "Refresh failed — offline rates of {date}",
       commonTitle: "Common conversions",
       copied: "Copied",
       copyFail: "Copy failed",
@@ -558,6 +560,10 @@
     setStatus(t("ready"));
   }
 
+  function refreshFailedText() {
+    return t("refreshFailed").replace("{date}", state.currencyDate || "—");
+  }
+
   async function refreshRates() {
     const api = await apiReady();
     const refreshFn = (api && (api.refresh_rates || api.refresh)) || null;
@@ -569,9 +575,9 @@
       applyCurrencyState(s);
       renderCurrencySelects();
       convertCurrency();
-      setStatus(t("ready"));
+      setStatus(s && s.refreshed === false ? refreshFailedText() : t("ready"));
     } catch (_) {
-      setStatus(t("ready"));
+      setStatus(refreshFailedText());
     } finally {
       el.btnRefresh.disabled = false;
     }
@@ -581,10 +587,7 @@
     const a = state.currencyFrom;
     state.currencyFrom = state.currencyTo;
     state.currencyTo = a;
-    if (el.result.value) {
-      const cleaned = el.result.value.replace(/\s/g, "").replace(",", ".").replace(/[^\d.-]/g, "");
-      if (cleaned && !isNaN(Number(cleaned))) el.amount.value = cleaned;
-    }
+    if (el.result.value && state.currencyResult != null) el.amount.value = String(state.currencyResult);
     renderCurrencySelects();
     convertCurrency();
   }
