@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.3
+
+- **Currencies: swapping the two currencies now carries the right amount.** In English, when the result was 1,000 or
+  more, the swap kept the old amount instead of the result; a very small result became 0.00. Swapping back and forth no
+  longer changes the amount, for currencies and for units.
+- Currencies: when the rates cannot be refreshed, the app now says so and gives the date of the rates it keeps using,
+  instead of just showing "Ready".
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 2.2.2
 
 Security patch release.
