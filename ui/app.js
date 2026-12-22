@@ -85,7 +85,7 @@
       btnCopyPair: "Copier « X = Y »",
       btnRefresh: "Actualiser",
       refreshing: "Actualisation…",
-      refreshFailed: "Actualisation impossible — taux hors ligne du {date}",
+      refreshFailed: "Actualisation impossible — taux du {date} conservés",
       commonTitle: "Conversions courantes",
       copied: "Copié",
       copyFail: "Copie impossible",
@@ -181,7 +181,7 @@
       btnCopyPair: "Copy “X = Y”",
       btnRefresh: "Refresh",
       refreshing: "Refreshing…",
-      refreshFailed: "Refresh failed — offline rates of {date}",
+      refreshFailed: "Refresh failed — still using the rates of {date}",
       commonTitle: "Common conversions",
       copied: "Copied",
       copyFail: "Copy failed",
@@ -321,6 +321,16 @@
     return String(parseFloat(s));
   }
 
+  // Amount put in the field by a swap: short to read.
+  function shownNumber(n) {
+    return String(Math.abs(n) >= 1 ? Number(n.toFixed(4)) : Number(n.toPrecision(6)));
+  }
+
+  // After a swap the field shows a rounded number; the exact one counts until somebody types in the field.
+  function typedOrExact(raw, kept) {
+    return kept && kept.text === raw ? kept.value : Number(raw);
+  }
+
   function localConvert(value, fromU, toU, cat) {
     if (cat.id === "temperature") return null;
     const units = cat.unitFactors;
@@ -436,7 +446,7 @@
       if (raw !== "") setStatus(t("invalidNumber"));
       return;
     }
-    const value = Number(raw);
+    const value = typedOrExact(raw, state.swappedUnits);
     state.value = raw;
     if (!api || !api.convert) {
       setStatus(t("hostMissing"));
@@ -492,7 +502,10 @@
     const a = state.fromUnit;
     state.fromUnit = state.toUnit;
     state.toUnit = a;
-    if (el.toValue.value) el.fromValue.value = el.toValue.value;
+    if (el.toValue.value && Number.isFinite(state.result)) {
+      state.swappedUnits = { text: el.toValue.value, value: state.result };
+      el.fromValue.value = el.toValue.value;
+    }
     renderUnitSelects();
     convertUnits();
   }
@@ -543,7 +556,7 @@
       if (raw !== "") setStatus(t("invalidAmount"));
       return;
     }
-    const amt = Number(raw);
+    const amt = typedOrExact(raw, state.swappedCurrency);
     state.currencyAmount = raw;
     const rf = state.rates[state.currencyFrom];
     const rt = state.rates[state.currencyTo];
@@ -587,7 +600,10 @@
     const a = state.currencyFrom;
     state.currencyFrom = state.currencyTo;
     state.currencyTo = a;
-    if (el.result.value && state.currencyResult != null) el.amount.value = String(state.currencyResult);
+    if (el.result.value && Number.isFinite(state.currencyResult)) {
+      state.swappedCurrency = { text: shownNumber(state.currencyResult), value: state.currencyResult };
+      el.amount.value = state.swappedCurrency.text;
+    }
     renderCurrencySelects();
     convertCurrency();
   }
@@ -947,14 +963,14 @@
   el.topModeTabs.querySelectorAll(".top-mode-tab").forEach((btn) => {
     btn.addEventListener("click", () => setTopMode(btn.dataset.mode));
   });
-  el.fromValue.addEventListener("input", convertUnits);
+  el.fromValue.addEventListener("input", () => { state.swappedUnits = null; convertUnits(); });
   el.fromUnit.addEventListener("change", (e) => { state.fromUnit = e.target.value; convertUnits(); });
   el.toUnit.addEventListener("change", (e) => { state.toUnit = e.target.value; convertUnits(); });
   el.btnSwap.addEventListener("click", swapUnits);
   el.btnCopy.addEventListener("click", () => copyText(el.toValue.value || ""));
   el.btnCopyPair.addEventListener("click", () =>
     copyText(`${formatNum(Number(state.value))} ${state.fromUnit} = ${el.toValue.value} ${state.toUnit}`));
-  el.amount.addEventListener("input", convertCurrency);
+  el.amount.addEventListener("input", () => { state.swappedCurrency = null; convertCurrency(); });
   el.fromCode.addEventListener("change", (e) => { state.currencyFrom = e.target.value; convertCurrency(); });
   el.toCode.addEventListener("change", (e) => { state.currencyTo = e.target.value; convertCurrency(); });
   el.btnSwapCurrency.addEventListener("click", swapCurrency);

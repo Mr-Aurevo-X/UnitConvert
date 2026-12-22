@@ -20,16 +20,74 @@ function fn(name) {
   return src.slice(m.index, end + 4);
 }
 
-test("swapping currencies reinjects the raw result, whatever the display language", () => {
-  const state = { currencyFrom: "EUR", currencyTo: "USD", currencyResult: 1234.5678912 };
-  const el = { result: { value: "1,234.5679" }, amount: { value: "1000" } };
-  const swap = new Function("state", "el", "renderCurrencySelects", "convertCurrency", `${fn("swapCurrency")}; return swapCurrency;`)(
-    state, el, () => {}, () => {},
+// The page with both converters, on doubles of the fields.
+function page({ suiteLang = "en", rates = { EUR: 1, USD: 1.08, JPY: 163.2 } } = {}) {
+  const field = () => ({ value: "", textContent: "" });
+  const el = Object.fromEntries(
+    ["amount", "result", "convFormulaCurrency", "fromValue", "toValue", "convFormula"].map((k) => [k, field()]),
   );
-  swap();
-  assert.equal(state.currencyFrom, "USD");
-  assert.equal(state.currencyTo, "EUR");
-  assert.equal(Number(el.amount.value), 1234.5678912);
+  const state = { currencyFrom: "EUR", currencyTo: "USD", rates, category: "length", fromUnit: "m", toUnit: "ft" };
+  const api = { convert: async (c, v, f, to) => ({ ok: true, result: f === "m" ? v / 0.3048 : v * 0.3048 }) };
+  const names = ["formatMoney", "formatNum", "shownNumber", "typedOrExact", "convertCurrency", "swapCurrency", "convertUnits", "swapUnits"];
+  const made = new Function(
+    "suiteLang", "el", "state", "t", "setStatus", "apiReady", "currentCat", "renderCommon", "renderUnitSelects", "renderCurrencySelects",
+    `${names.map(fn).join("\n")}\nreturn { ${names.join(", ")} };`,
+  )(suiteLang, el, state, (k) => k, () => {}, async () => api, () => ({}), () => {}, () => {}, () => {});
+  return { el, state, ...made };
+}
+
+test("swapping currencies keeps the exact result, whatever the display language", () => {
+  for (const suiteLang of ["en", "fr"]) {
+    const p = page({ suiteLang });
+    p.el.amount.value = "1234.5";
+    p.convertCurrency();
+    p.swapCurrency();
+    assert.equal(p.state.currencyFrom, "USD");
+    assert.equal(p.el.amount.value, "1333.26");
+    assert.equal(p.state.currencyResult.toFixed(6), "1234.500000");
+  }
+});
+
+test("a swap shows a short number and many swaps do not drift", () => {
+  const p = page();
+  p.state.currencyFrom = "JPY";
+  p.el.amount.value = "100";
+  p.convertCurrency();
+  p.swapCurrency();
+  assert.equal(p.el.amount.value, "0.661765");
+  assert.equal(Math.round(p.state.currencyResult * 1e6) / 1e6, 100);
+  for (let i = 0; i < 101; i++) p.swapCurrency();
+  assert.equal(p.el.amount.value, "100");
+});
+
+test("a number typed by hand counts as typed, even when it looks like the one of the swap", () => {
+  const listeners = src.slice(src.indexOf('el.fromValue.addEventListener("input"'));
+  assert.match(listeners, /el\.fromValue\.addEventListener\("input", \(\) => \{ state\.swappedUnits = null; convertUnits\(\); \}\)/);
+  assert.match(listeners, /el\.amount\.addEventListener\("input", \(\) => \{ state\.swappedCurrency = null; convertCurrency\(\); \}\)/);
+  const p = page();
+  assert.equal(p.typedOrExact("0.66", { text: "0.66", value: 0.6601 }), 0.6601);
+  assert.equal(p.typedOrExact("0.66", null), 0.66);
+  assert.equal(p.typedOrExact("0.67", { text: "0.66", value: 0.6601 }), 0.67);
+});
+
+test("a result that is not a number is never put in the amount field", () => {
+  const p = page();
+  p.el.amount.value = "1e999";
+  p.convertCurrency();
+  p.swapCurrency();
+  assert.equal(p.el.amount.value, "1e999");
+});
+
+test("swapping units there and back gives the number typed", async () => {
+  const p = page();
+  p.el.fromValue.value = "1";
+  await p.convertUnits();
+  p.swapUnits();
+  await p.convertUnits();
+  assert.equal(p.el.toValue.value, "1");
+  p.swapUnits();
+  await p.convertUnits();
+  assert.equal(p.el.fromValue.value, "1");
 });
 
 test("a failed rate refresh says so instead of going back to ready", async () => {
