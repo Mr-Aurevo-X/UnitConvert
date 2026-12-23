@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.4
+
+- New app icon.
+- Results use the decimal separator of the display language.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 2.2.3
 
 - **Currencies: swapping the two currencies now carries the right amount.** In English, when the result was 1,000 or
