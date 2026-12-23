@@ -318,17 +318,23 @@
     let s;
     if (abs < 1e-6 || abs >= 1e15) s = n.toExponential(6);
     else s = n.toPrecision(12);
-    return String(parseFloat(s));
+    return localDecimal(String(parseFloat(s)));
+  }
+
+  // Decimal separator of the display language; both fields read a comma as well as a point.
+  function localDecimal(text) {
+    return suiteLang === "en" ? text : text.replace(".", ",");
   }
 
   // Amount put in the field by a swap: short to read.
   function shownNumber(n) {
-    return String(Math.abs(n) >= 1 ? Number(n.toFixed(4)) : Number(n.toPrecision(6)));
+    return localDecimal(String(Math.abs(n) >= 1 ? Number(n.toFixed(4)) : Number(n.toPrecision(6))));
   }
 
   // After a swap the field shows a rounded number; the exact one counts until somebody types in the field.
+  // `raw` has a decimal point, `kept.text` the separator shown.
   function typedOrExact(raw, kept) {
-    return kept && kept.text === raw ? kept.value : Number(raw);
+    return kept && kept.text.replace(",", ".") === raw ? kept.value : Number(raw);
   }
 
   function localConvert(value, fromU, toU, cat) {

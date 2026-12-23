@@ -28,7 +28,7 @@ function page({ suiteLang = "en", rates = { EUR: 1, USD: 1.08, JPY: 163.2 } } = 
   );
   const state = { currencyFrom: "EUR", currencyTo: "USD", rates, category: "length", fromUnit: "m", toUnit: "ft" };
   const api = { convert: async (c, v, f, to) => ({ ok: true, result: f === "m" ? v / 0.3048 : v * 0.3048 }) };
-  const names = ["formatMoney", "formatNum", "shownNumber", "typedOrExact", "convertCurrency", "swapCurrency", "convertUnits", "swapUnits"];
+  const names = ["formatMoney", "formatNum", "localDecimal", "shownNumber", "typedOrExact", "convertCurrency", "swapCurrency", "convertUnits", "swapUnits"];
   const made = new Function(
     "suiteLang", "el", "state", "t", "setStatus", "apiReady", "currentCat", "renderCommon", "renderUnitSelects", "renderCurrencySelects",
     `${names.map(fn).join("\n")}\nreturn { ${names.join(", ")} };`,
@@ -43,7 +43,7 @@ test("swapping currencies keeps the exact result, whatever the display language"
     p.convertCurrency();
     p.swapCurrency();
     assert.equal(p.state.currencyFrom, "USD");
-    assert.equal(p.el.amount.value, "1333.26");
+    assert.equal(p.el.amount.value, suiteLang === "fr" ? "1333,26" : "1333.26");
     assert.equal(p.state.currencyResult.toFixed(6), "1234.500000");
   }
 });
@@ -88,6 +88,19 @@ test("swapping units there and back gives the number typed", async () => {
   p.swapUnits();
   await p.convertUnits();
   assert.equal(p.el.fromValue.value, "1");
+});
+
+test("units follow the decimal separator of the display language, also after a swap", async () => {
+  for (const [suiteLang, shown] of [["fr", "3,28083989501"], ["en", "3.28083989501"]]) {
+    const p = page({ suiteLang });
+    p.el.fromValue.value = "1";
+    await p.convertUnits();
+    assert.equal(p.el.toValue.value, shown);
+    p.swapUnits();
+    await p.convertUnits();
+    assert.equal(p.el.fromValue.value, shown);
+    assert.equal(p.el.toValue.value, "1");
+  }
 });
 
 test("a failed rate refresh says so instead of going back to ready", async () => {
