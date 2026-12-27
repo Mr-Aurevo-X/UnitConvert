@@ -111,6 +111,24 @@ fn open_external(url: &str) -> Value {
     }
 }
 
+/// Owners accepted for a release page. The repositories are moving from Mr-Aurevo-X to MrAurevo:
+/// GitHub redirects the old address, and `html_url` then names the new owner. Exact names only,
+/// compared in lower case.
+const RELEASE_OWNERS: [&str; 2] = ["mr-aurevo-x", "mraurevo"];
+
+fn allowed_release_url(raw: &str) -> bool {
+    let Ok(parsed) = url::Url::parse(raw) else {
+        return false;
+    };
+    let host = parsed.host_str().unwrap_or("").to_ascii_lowercase();
+    let path = parsed.path().to_ascii_lowercase();
+    let org = path.split('/').find(|p| !p.is_empty()).unwrap_or("");
+    parsed.scheme() == "https"
+        && (host == "github.com" || host == "www.github.com")
+        && RELEASE_OWNERS.contains(&org)
+        && path.contains("/releases")
+}
+
 #[tauri::command]
 fn open_release_page(url: Option<String>) -> Value {
     let raw = url.unwrap_or_default().trim().to_string();
@@ -119,21 +137,7 @@ fn open_release_page(url: Option<String>) -> Value {
     } else {
         raw
     };
-    let Ok(parsed) = url::Url::parse(&raw) else {
-        return json!({ "ok": false, "error": "release URL rejected" });
-    };
-    let host = parsed.host_str().unwrap_or("").to_ascii_lowercase();
-    let path = parsed.path().to_ascii_lowercase();
-    let org = path
-        .split('/')
-        .find(|p| !p.is_empty())
-        .unwrap_or("")
-        .to_string();
-    if parsed.scheme() != "https"
-        || !(host == "github.com" || host == "www.github.com")
-        || org != "mr-aurevo-x"
-        || !path.contains("/releases")
-    {
+    if !allowed_release_url(&raw) {
         return json!({ "ok": false, "error": "release URL rejected" });
     }
     open_external(&raw)
@@ -344,4 +348,32 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running UnitConvert");
+}
+
+#[cfg(test)]
+mod release_owner {
+    use super::*;
+
+    #[test]
+    fn both_owners_are_accepted_and_nothing_else() {
+        for ok in [
+            "https://github.com/Mr-Aurevo-X/UnitConvert/releases/tag/v9.0.0",
+            "https://github.com/MrAurevo/UnitConvert/releases/tag/v9.0.0",
+            "https://github.com/mraurevo/UnitConvert/releases/latest",
+        ] {
+            assert!(allowed_release_url(ok), "{ok}");
+        }
+        for bad in [
+            "https://github.com/mraurevo-x/UnitConvert/releases/tag/v9.0.0",
+            "https://github.com/mr-aurevo/UnitConvert/releases/tag/v9.0.0",
+            "https://github.com/evil/MrAurevo/UnitConvert/releases/tag/v9.0.0",
+            "https://github.com.evil.example/MrAurevo/UnitConvert/releases/tag/v9.0.0",
+            "https://github.com@evil.example/MrAurevo/UnitConvert/releases/tag/v9.0.0",
+            "http://github.com/MrAurevo/UnitConvert/releases/tag/v9.0.0",
+            "https://github.com/MrAurevo/UnitConvert",
+            "",
+        ] {
+            assert!(!allowed_release_url(bad), "{bad}");
+        }
+    }
 }
