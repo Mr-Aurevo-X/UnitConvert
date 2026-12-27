@@ -13,7 +13,7 @@
     fr: {
       tagline: "Unités · 100% local",
       taglineCurrency: "Devises · taux BCE",
-      copyright: "Copyright (C) 2026 Mr-Aurevo-X — logiciel libre, GPL-3.0-or-later",
+      copyright: "Copyright (C) 2026 Mr-Aurevo — logiciel libre, GPL-3.0-or-later",
       title: "UnitConvert",
       subtitle: "Conversion live · facteurs locaux",
       subtitleCurrency: "Conversion de devises · taux BCE",
@@ -31,9 +31,9 @@
       legalLocal:
         "100% sans télémétrie — seule connexion : vérif. versions + taux de conversion",
       aboutTitle: "À propos — UnitConvert",
-      aboutCraftedBy: "1 app = 100 % fait main par Mr-Aurevo-X",
+      aboutCraftedBy: "1 app = 100 % fait main par Mr-Aurevo",
       aboutBody:
-        "Convertisseur d'unités et de devises Mr-Aurevo-X. Unités 100% locales ; devises via Frankfurter (BCE), cache hors ligne. Gratuit, sans compte ni clé API. Mise à jour non garantie.",
+        "Convertisseur d'unités et de devises Mr-Aurevo. Unités 100% locales ; devises via Frankfurter (BCE), cache hors ligne. Gratuit, sans compte ni clé API. Mise à jour non garantie.",
       aboutRights:
         "Logiciel libre : vous pouvez l’utiliser, l’étudier, le modifier et le redistribuer selon la licence GPL-3.0-or-later. Fourni en l’état, sans aucune garantie.",
       btnAbout: "À propos",
@@ -53,7 +53,7 @@
       aboutLegalNotices: "Notices",
       btnOpenRelease: "Ouvrir sur GitHub",
       aboutPathsTitle: "Chemins locaux (désinstall / ménage)",
-      aboutPathsIntro: "Identifie clairement quoi supprimer. Les préférences partagées Mr-Aurevo-X restent si d’autres apps les utilisent.",
+      aboutPathsIntro: "Identifie clairement quoi supprimer. Les préférences partagées Mr-Aurevo restent si d’autres apps les utilisent.",
       aboutPathCopied: "Chemin copié.",
       btnCopyPath: "Copier",
       btnClose: "Fermer",
@@ -109,7 +109,7 @@
     en: {
       tagline: "Units · 100% local",
       taglineCurrency: "Currencies · ECB rates",
-      copyright: "Copyright (C) 2026 Mr-Aurevo-X — free software, GPL-3.0-or-later",
+      copyright: "Copyright (C) 2026 Mr-Aurevo — free software, GPL-3.0-or-later",
       title: "UnitConvert",
       subtitle: "Live conversion · local factors",
       subtitleCurrency: "Currency conversion · ECB rates",
@@ -127,9 +127,9 @@
       legalLocal:
         "100% no telemetry — only network: version check + conversion rates",
       aboutTitle: "About — UnitConvert",
-      aboutCraftedBy: "1 app = 100% handmade by Mr-Aurevo-X",
+      aboutCraftedBy: "1 app = 100% handmade by Mr-Aurevo",
       aboutBody:
-        "Mr-Aurevo-X unit and currency converter. Units 100% local; currencies via Frankfurter (ECB), offline cache. Free, no account or API key. Updates not guaranteed.",
+        "Mr-Aurevo unit and currency converter. Units 100% local; currencies via Frankfurter (ECB), offline cache. Free, no account or API key. Updates not guaranteed.",
       aboutRights:
         "Free software: you may use, study, change and share it under GPL-3.0-or-later. Provided as is, without warranty of any kind.",
       btnAbout: "About",
@@ -149,7 +149,7 @@
       aboutLegalNotices: "Notices",
       btnOpenRelease: "Open on GitHub",
       aboutPathsTitle: "Local paths (uninstall / cleanup)",
-      aboutPathsIntro: "Clear labels for what to remove. Shared Mr-Aurevo-X prefs stay if other apps use them.",
+      aboutPathsIntro: "Clear labels for what to remove. Shared Mr-Aurevo prefs stay if other apps use them.",
       aboutPathCopied: "Path copied.",
       btnCopyPath: "Copy",
       btnClose: "Close",

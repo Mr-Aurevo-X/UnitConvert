@@ -1,8 +1,8 @@
 Legal notice — UnitConvert
 
 Product: UnitConvert
-Publisher: Mr-Aurevo-X — https://mr-aurevo-x.github.io
-Copyright (C) 2026 Mr-Aurevo-X
+Publisher: Mr-Aurevo — https://mr-aurevo-x.github.io
+Copyright (C) 2026 Mr-Aurevo
 
 UnitConvert is free software under GPL-3.0-or-later (GNU General Public License, version 3 or later). The full license text is in the LICENSE file installed with the app.
 

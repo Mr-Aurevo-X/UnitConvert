@@ -11,7 +11,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "UnitConvert — Mr-Aurevo-X",
+        "title": "UnitConvert — Mr-Aurevo",
         "width": 1120,
         "height": 780,
         "minWidth": 960,
@@ -30,7 +30,7 @@
     "targets": ["nsis"],
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
     "publisher": "Mr-Aurevo-X",
-    "copyright": "Copyright (C) 2026 Mr-Aurevo-X",
+    "copyright": "Copyright (C) 2026 Mr-Aurevo",
     "license": "GPL-3.0-or-later",
     "licenseFile": "../LICENSE",
     "resources": {
@@ -40,7 +40,7 @@
       "../TRADEMARK.md": "TRADEMARK.md"
     },
     "shortDescription": "Unit and currency converter",
-    "longDescription": "UnitConvert: unit and currency converter by Mr-Aurevo-X. Free software under GPL-3.0-or-later, source code at https://github.com/Mr-Aurevo-X/UnitConvert.",
+    "longDescription": "UnitConvert: unit and currency converter by Mr-Aurevo. Free software under GPL-3.0-or-later, source code at https://github.com/Mr-Aurevo-X/UnitConvert.",
     "windows": {
       "nsis": {
         "installMode": "currentUser",

@@ -1,8 +1,8 @@
 Confidentialité — UnitConvert
 
-Éditeur : Mr-Aurevo-X · Produit : UnitConvert
+Éditeur : Mr-Aurevo · Produit : UnitConvert
 
-UnitConvert convertit unités et devises sur votre ordinateur. Pas de compte, pas de statistiques, pas de télémétrie, pas de rapport de plantage. Mr-Aurevo-X n'a aucun serveur et ne reçoit rien de l'app.
+UnitConvert convertit unités et devises sur votre ordinateur. Pas de compte, pas de statistiques, pas de télémétrie, pas de rapport de plantage. Mr-Aurevo n'a aucun serveur et ne reçoit rien de l'app.
 
 1. Réseau
 Les conversions d'unités n'utilisent jamais le réseau. L'app elle-même (sa partie Rust, jamais la page) fait seulement ces requêtes :
@@ -15,7 +15,7 @@ Liens cliqués, ouverts dans votre navigateur et soumis à la politique de ces s
 Source des taux : Banque centrale européenne (BCE), taux de référence de l'euro, via Frankfurter. Publiés une fois par jour ouvré, indicatifs, ce n'est pas un conseil financier. Hors ligne, l'app utilise les derniers taux enregistrés, ou des taux embarqués (datés dans l'app).
 
 2. Ce qui est enregistré sur ce PC
-- Langue et choix de vérification des versions (fichier partagé avec les autres apps Mr-Aurevo-X ; UnitConvert y lit aussi la couleur d'accent et le thème) : %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json
+- Langue et choix de vérification des versions (fichier partagé avec les autres apps Mr-Aurevo ; UnitConvert y lit aussi la couleur d'accent et le thème) : %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json
 - Version ignorée dans le bandeau de mise à jour : %LOCALAPPDATA%\Mr-Aurevo-X\unitconvert-settings.json
 - Derniers taux reçus (cache hors ligne) : %LOCALAPPDATA%\Mr-Aurevo-X\deviseconvert-rates.json
 - Cache du moteur WebView2 : %LOCALAPPDATA%\be.mraurevo.unitconvert\
@@ -25,7 +25,7 @@ UnitConvert ne garde pas d'historique des conversions. La section « Chemins loc
 3. Tout effacer
 1) Désinstaller UnitConvert (Paramètres Windows › Applications) ou supprimer le UnitConvert.exe portable.
 2) Supprimer %LOCALAPPDATA%\be.mraurevo.unitconvert\, %LOCALAPPDATA%\Mr-Aurevo-X\unitconvert-settings.json et %LOCALAPPDATA%\Mr-Aurevo-X\deviseconvert-rates.json.
-3) Supprimer %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json seulement si aucune autre app Mr-Aurevo-X ne l'utilise.
+3) Supprimer %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json seulement si aucune autre app Mr-Aurevo ne l'utilise.
 
 4. Contact
 https://github.com/Mr-Aurevo-X/UnitConvert/issues (public) ; failles de sécurité : SECURITY.md (privé).
