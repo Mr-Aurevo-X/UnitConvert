@@ -40,7 +40,7 @@
       "../TRADEMARK.md": "TRADEMARK.md"
     },
     "shortDescription": "Unit and currency converter",
-    "longDescription": "UnitConvert: unit and currency converter by Mr-Aurevo. Free software under GPL-3.0-or-later, source code at https://github.com/Mr-Aurevo-X/UnitConvert.",
+    "longDescription": "UnitConvert: unit and currency converter by Mr-Aurevo. Free software under GPL-3.0-or-later, source code at https://github.com/MrAurevo/UnitConvert.",
     "windows": {
       "nsis": {
         "installMode": "currentUser",

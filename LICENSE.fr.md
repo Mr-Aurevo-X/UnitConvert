@@ -10,7 +10,7 @@ UnitConvert — Copyright (C) 2026 Mr-Aurevo-X — est un logiciel libre sous li
 ## En résumé
 
 - Vous pouvez **utiliser** UnitConvert pour tout usage, y compris commercial.
-- Vous pouvez **étudier et modifier** le code source : <https://github.com/Mr-Aurevo-X/UnitConvert>.
+- Vous pouvez **étudier et modifier** le code source : <https://github.com/MrAurevo/UnitConvert>.
 - Vous pouvez **redistribuer** UnitConvert, modifié ou non, à condition de le faire sous la même
   licence, avec le texte de la licence, les mentions de copyright et l'accès au code source
   correspondant.

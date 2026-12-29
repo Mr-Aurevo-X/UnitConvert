@@ -6,7 +6,7 @@ Copyright (C) 2026 Mr-Aurevo
 
 UnitConvert is free software under GPL-3.0-or-later (GNU General Public License, version 3 or later). The full license text is in the LICENSE file installed with the app.
 
-Source code: https://github.com/Mr-Aurevo-X/UnitConvert
+Source code: https://github.com/MrAurevo/UnitConvert
 Code and releases hosted by: GitHub (Microsoft)
 
 Exchange rates: source European Central Bank (ECB), euro reference rates, fetched through the Frankfurter API (https://frankfurter.dev). Indicative rates, not financial advice.

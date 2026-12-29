@@ -6,8 +6,8 @@ UnitConvert converts units and currencies on your computer. No account, no analy
 
 1. Network
 Unit conversions never use the network. The app itself (its Rust side, never the page) makes only these requests:
-- Exchange rates: the first time you open the Currencies tab after start-up, then each time you click "Refresh": GET https://api.frankfurter.dev/v1/latest. Frankfurter (free open-source exchange-rate API, https://frankfurter.dev) receives your IP address and the header "User-Agent: UnitConvert/<version> (+https://github.com/Mr-Aurevo-X/UnitConvert)". No amount, no currency choice, no identifier.
-- Version check, only if "Check for new versions on GitHub" is on in About (on by default): about one second after start-up, GET https://api.github.com/repos/Mr-Aurevo-X/UnitConvert/releases/latest. GitHub (Microsoft) receives your IP address and the same User-Agent header. No identifier.
+- Exchange rates: the first time you open the Currencies tab after start-up, then each time you click "Refresh": GET https://api.frankfurter.dev/v1/latest. Frankfurter (free open-source exchange-rate API, https://frankfurter.dev) receives your IP address and the header "User-Agent: UnitConvert/<version> (+https://github.com/MrAurevo/UnitConvert)". No amount, no currency choice, no identifier.
+- Version check, only if "Check for new versions on GitHub" is on in About (on by default): about one second after start-up, GET https://api.github.com/repos/MrAurevo/UnitConvert/releases/latest. GitHub (Microsoft) receives your IP address and the same User-Agent header. No identifier.
 Untick the option in About to turn the check off. If you never open the Currencies tab, no rate is requested.
 The amounts and values you type are never sent.
 Links you click open in your browser and are governed by those sites' policies: "Open on GitHub" (github.com), "Discord" (discord.com). "Crypto tips" opens nothing: the address you choose is copied to the clipboard.
@@ -28,4 +28,4 @@ UnitConvert keeps no history of conversions. The "Local paths" section of About 
 3) Delete %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json only if no other Mr-Aurevo app still uses it.
 
 4. Contact
-https://github.com/Mr-Aurevo-X/UnitConvert/issues (public); security problems: SECURITY.md (private).
+https://github.com/MrAurevo/UnitConvert/issues (public); security problems: SECURITY.md (private).

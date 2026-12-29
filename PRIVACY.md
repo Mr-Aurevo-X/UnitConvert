@@ -13,8 +13,8 @@ only these requests:
 
 | When | Request | Who receives it | What is sent |
 |---|---|---|---|
-| The first time you open the **Currencies** tab after start-up, and each time you click **Refresh** | `GET https://api.frankfurter.dev/v1/latest` | Frankfurter, a free open-source exchange-rate API (<https://frankfurter.dev>) | Your IP address and the header `User-Agent: UnitConvert/<version> (+https://github.com/Mr-Aurevo-X/UnitConvert)`. No amount, no currency choice, no identifier. |
-| About one second after start-up, **only if** "Check for new versions on GitHub" is on in **About** (on by default) | `GET https://api.github.com/repos/Mr-Aurevo-X/UnitConvert/releases/latest` | GitHub (Microsoft) | Your IP address and the same `User-Agent` header. No identifier. |
+| The first time you open the **Currencies** tab after start-up, and each time you click **Refresh** | `GET https://api.frankfurter.dev/v1/latest` | Frankfurter, a free open-source exchange-rate API (<https://frankfurter.dev>) | Your IP address and the header `User-Agent: UnitConvert/<version> (+https://github.com/MrAurevo/UnitConvert)`. No amount, no currency choice, no identifier. |
+| About one second after start-up, **only if** "Check for new versions on GitHub" is on in **About** (on by default) | `GET https://api.github.com/repos/MrAurevo/UnitConvert/releases/latest` | GitHub (Microsoft) | Your IP address and the same `User-Agent` header. No identifier. |
 
 Turn the version check off in **About**. If you never open the Currencies tab, UnitConvert
 makes no rate request.
@@ -59,5 +59,5 @@ UnitConvert keeps no history of your conversions. **About** lists the paths abov
 
 ## 4. Contact
 
-<https://github.com/Mr-Aurevo-X/UnitConvert/issues> (public) or, for security problems,
+<https://github.com/MrAurevo/UnitConvert/issues> (public) or, for security problems,
 [SECURITY.md](SECURITY.md) (private).

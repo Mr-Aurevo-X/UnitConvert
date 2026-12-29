@@ -6,7 +6,7 @@ Copyright (C) 2026 Mr-Aurevo
 
 UnitConvert est un logiciel libre sous licence GPL-3.0-or-later (GNU General Public License, version 3 ou ultérieure). Le texte complet de la licence est dans le fichier LICENSE installé avec l'app.
 
-Code source : https://github.com/Mr-Aurevo-X/UnitConvert
+Code source : https://github.com/MrAurevo/UnitConvert
 Hébergement du code et des versions : GitHub (Microsoft)
 
 Taux de change : source Banque centrale européenne (BCE), taux de référence de l'euro, obtenus via l'API Frankfurter (https://frankfurter.dev). Taux indicatifs, pas un conseil financier.

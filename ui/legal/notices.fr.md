@@ -1,6 +1,6 @@
 Licences et composants tiers — UnitConvert
 
-UnitConvert : GPL-3.0-or-later (fichier LICENSE). Code source : https://github.com/Mr-Aurevo-X/UnitConvert
+UnitConvert : GPL-3.0-or-later (fichier LICENSE). Code source : https://github.com/MrAurevo/UnitConvert
 
 Composants tiers, chacun sous sa propre licence, toutes compatibles avec la GPL :
 - Tauri 2 et les crates Rust utilisées (reqwest, rustls, serde, url, tauri-plugin-opener, windows…) : surtout MIT et Apache-2.0, aussi BSD, ISC, Zlib, MPL-2.0, Unicode-3.0, CDLA-Permissive-2.0, BSL-1.0, Unlicense, CC0-1.0

@@ -6,7 +6,7 @@
   "author": "Mr-Aurevo-X",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Mr-Aurevo-X/UnitConvert.git"
+    "url": "https://github.com/MrAurevo/UnitConvert.git"
   },
   "scripts": {
     "desktop": "tauri dev",

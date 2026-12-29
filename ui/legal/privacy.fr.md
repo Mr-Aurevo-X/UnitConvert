@@ -6,8 +6,8 @@ UnitConvert convertit unités et devises sur votre ordinateur. Pas de compte, pa
 
 1. Réseau
 Les conversions d'unités n'utilisent jamais le réseau. L'app elle-même (sa partie Rust, jamais la page) fait seulement ces requêtes :
-- Taux de change : la première fois que vous ouvrez l'onglet Devises après le démarrage, puis à chaque clic sur « Actualiser » : GET https://api.frankfurter.dev/v1/latest. Frankfurter (API libre de taux de change, https://frankfurter.dev) reçoit votre adresse IP et l'en-tête « User-Agent: UnitConvert/<version> (+https://github.com/Mr-Aurevo-X/UnitConvert) ». Aucun montant, aucune devise choisie, aucun identifiant.
-- Vérification des versions, seulement si « Vérifier les nouvelles versions sur GitHub » est activé dans À propos (activé par défaut) : environ une seconde après le démarrage, GET https://api.github.com/repos/Mr-Aurevo-X/UnitConvert/releases/latest. GitHub (Microsoft) reçoit votre adresse IP et le même en-tête User-Agent. Aucun identifiant.
+- Taux de change : la première fois que vous ouvrez l'onglet Devises après le démarrage, puis à chaque clic sur « Actualiser » : GET https://api.frankfurter.dev/v1/latest. Frankfurter (API libre de taux de change, https://frankfurter.dev) reçoit votre adresse IP et l'en-tête « User-Agent: UnitConvert/<version> (+https://github.com/MrAurevo/UnitConvert) ». Aucun montant, aucune devise choisie, aucun identifiant.
+- Vérification des versions, seulement si « Vérifier les nouvelles versions sur GitHub » est activé dans À propos (activé par défaut) : environ une seconde après le démarrage, GET https://api.github.com/repos/MrAurevo/UnitConvert/releases/latest. GitHub (Microsoft) reçoit votre adresse IP et le même en-tête User-Agent. Aucun identifiant.
 Décochez l'option dans À propos pour couper la vérification. Si vous n'ouvrez jamais l'onglet Devises, aucun taux n'est demandé.
 Les montants et valeurs saisis ne sont jamais envoyés.
 Liens cliqués, ouverts dans votre navigateur et soumis à la politique de ces sites : « Ouvrir sur GitHub » (github.com), « Discord » (discord.com). « Dons crypto » n'ouvre rien : l'adresse choisie est copiée dans le presse-papiers.
@@ -28,4 +28,4 @@ UnitConvert ne garde pas d'historique des conversions. La section « Chemins loc
 3) Supprimer %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json seulement si aucune autre app Mr-Aurevo ne l'utilise.
 
 4. Contact
-https://github.com/Mr-Aurevo-X/UnitConvert/issues (public) ; failles de sécurité : SECURITY.md (privé).
+https://github.com/MrAurevo/UnitConvert/issues (public) ; failles de sécurité : SECURITY.md (privé).

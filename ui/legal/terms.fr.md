@@ -6,7 +6,7 @@ Ces conditions décrivent comment UnitConvert est fourni. Elles ne limitent pas 
 
 1. Licence
 UnitConvert est un logiciel libre sous licence GNU General Public License, version 3 ou (à votre choix) toute version ultérieure (GPL-3.0-or-later, fichier LICENSE installé avec l'app). Vous pouvez l'utiliser pour tout usage, l'étudier, le modifier et le redistribuer, modifié ou non, aux conditions de cette licence.
-Code source : https://github.com/Mr-Aurevo-X/UnitConvert
+Code source : https://github.com/MrAurevo/UnitConvert
 Versions officielles : les GitHub Releases de ce dépôt. Les versions publiées avant la 2.2.0 restent sous leur licence d'origine (PolyForm Noncommercial 1.0.0).
 Les noms « Mr-Aurevo » et « UnitConvert » et les icônes : voir TRADEMARK.md.
 
